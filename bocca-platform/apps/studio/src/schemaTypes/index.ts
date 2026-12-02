@@ -8,6 +8,7 @@ import { homePage } from './documents/homePage';
 import { siteSettings } from './documents/siteSettings';
 import { address } from './objects/address';
 import { caseMediaEditorial } from './objects/caseMediaEditorial';
+import { caseMediaHorizontal } from './objects/caseMediaHorizontal';
 import { caseMediaSingle } from './objects/caseMediaSingle';
 import { caseMediaSplit } from './objects/caseMediaSplit';
 import { caseMediaText } from './objects/caseMediaText';
@@ -33,6 +34,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   address,
   caseMediaSingle,
   caseMediaSplit,
+  caseMediaHorizontal,
   caseMediaEditorial,
   caseMediaText,
   caseTextSplit,

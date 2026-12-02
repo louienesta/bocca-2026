@@ -1,0 +1,82 @@
+---
+import type { CaseMediaHorizontalBlock } from '../../../lib/sanity/types';
+import { getCaseSectionStyle } from '../../../lib/caseSectionColor';
+import SanityMedia from '../../ui/SanityMedia.astro';
+
+export interface Props {
+  block: CaseMediaHorizontalBlock;
+}
+
+const { block } = Astro.props as Props;
+---
+
+<section
+  class="case-block case-block--horizontal case-section"
+  style={getCaseSectionStyle(block.backgroundColor, '#faf4f0')}
+  aria-label="Case-medier"
+>
+  <div class="case-block__media-grid">
+    <SanityMedia
+      media={block.leftMedia ?? null}
+      ratio="portrait"
+      class="case-block__portrait-media"
+      sizes="(max-width: 45rem) calc(100vw - 3rem), 28vw"
+    />
+    <SanityMedia
+      media={block.centerMedia ?? null}
+      ratio="portrait"
+      class="case-block__portrait-media"
+      sizes="(max-width: 45rem) calc(100vw - 3rem), 28vw"
+    />
+    <SanityMedia
+      media={block.rightMedia ?? null}
+      ratio="portrait"
+      class="case-block__portrait-media"
+      sizes="(max-width: 45rem) calc(100vw - 3rem), 28vw"
+    />
+  </div>
+</section>
+
+<style>
+  .case-block {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    padding: 4rem;
+  }
+
+  .case-block__media-grid {
+    display: grid;
+    grid-column: 2 / 12;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    min-width: 0;
+  }
+
+  .case-block__media-grid > :global(.case-block__portrait-media) {
+    width: 100%;
+    min-width: 0;
+  }
+
+  @media (max-width: 64rem) {
+    .case-block {
+      padding-right: 1.5rem;
+      padding-left: 1.5rem;
+    }
+  }
+
+  @media (max-width: 45rem) {
+    .case-block {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .case-block__media-grid {
+      grid-column: 1;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>

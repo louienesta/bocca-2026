@@ -220,6 +220,11 @@ export const CASE_STUDIES_QUERY = `
         leftMedia{${MEDIA_PROJECTION}},
         rightMedia{${MEDIA_PROJECTION}}
       },
+      _type == "caseMediaHorizontal" => {
+        leftMedia{${MEDIA_PROJECTION}},
+        centerMedia{${MEDIA_PROJECTION}},
+        rightMedia{${MEDIA_PROJECTION}}
+      },
       _type == "caseMediaEditorial" => {
         topLeftMedia{${MEDIA_PROJECTION}},
         bottomLeftMedia{${MEDIA_PROJECTION}},

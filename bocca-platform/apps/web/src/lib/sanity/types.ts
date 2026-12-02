@@ -178,6 +178,13 @@ export interface CaseMediaSplitBlock extends CaseBlockBase {
   rightMedia?: CmsMedia | null;
 }
 
+export interface CaseMediaHorizontalBlock extends CaseBlockBase {
+  _type: 'caseMediaHorizontal';
+  leftMedia?: CmsMedia | null;
+  centerMedia?: CmsMedia | null;
+  rightMedia?: CmsMedia | null;
+}
+
 export interface CaseMediaEditorialBlock extends CaseBlockBase {
   _type: 'caseMediaEditorial';
   topLeftMedia?: CmsMedia | null;
@@ -203,6 +210,7 @@ export interface CaseTextSplitBlock extends CaseBlockBase {
 export type CaseContentBlock =
   | CaseMediaSingleBlock
   | CaseMediaSplitBlock
+  | CaseMediaHorizontalBlock
   | CaseMediaEditorialBlock
   | CaseMediaTextBlock
   | CaseTextSplitBlock;

@@ -103,12 +103,13 @@ export const caseStudy = defineType({
       name: 'contentBlocks',
       title: 'Indholdsblokke',
       description:
-        'Byg casen ved at tilføje, gentage og sortere de fem tilgængelige layouts.',
+        'Byg casen ved at tilføje, gentage og sortere de seks tilgængelige layouts.',
       type: 'array',
       group: 'content',
       of: [
         defineArrayMember({ type: 'caseMediaSingle' }),
         defineArrayMember({ type: 'caseMediaSplit' }),
+        defineArrayMember({ type: 'caseMediaHorizontal' }),
         defineArrayMember({ type: 'caseMediaEditorial' }),
         defineArrayMember({ type: 'caseMediaText' }),
         defineArrayMember({ type: 'caseTextSplit' }),
