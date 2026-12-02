@@ -12,7 +12,7 @@ export const caseTextSplit = defineType({
     defineField({
       name: 'heading',
       title: 'Overskrift',
-      type: 'string',
+      type: 'headingText',
       validation: (rule) => rule.required().max(120),
     }),
     defineField({

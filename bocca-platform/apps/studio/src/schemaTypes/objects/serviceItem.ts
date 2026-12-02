@@ -8,7 +8,7 @@ export const serviceItem = defineType({
     defineField({
       name: 'heading',
       title: 'Overskrift',
-      type: 'string',
+      type: 'headingText',
       validation: (rule) => rule.required().max(100),
     }),
     defineField({

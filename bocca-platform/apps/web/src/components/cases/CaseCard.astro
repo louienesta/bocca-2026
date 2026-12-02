@@ -37,7 +37,11 @@ const revealDelay = position % 2 === 1 ? 180 : 0;
   data-case-reveal
   style={`--case-reveal-delay: ${revealDelay}ms`}
 >
-  <a class="case-card" href={href} aria-label={`Se casen ${caseStudy.title}`}>
+  <a
+    class="case-card"
+    href={href}
+    aria-label={`Se casen ${caseStudy.title.replace(/\s+/g, ' ').trim()}`}
+  >
     <SanityMedia
       media={caseStudy.heroMedia ?? null}
       ratio={ratio}

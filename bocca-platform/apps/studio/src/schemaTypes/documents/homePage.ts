@@ -82,7 +82,7 @@ export const homePage = defineType({
     defineField({
       name: 'featuredCasesHeading',
       title: 'Overskrift til udvalgte cases',
-      type: 'string',
+      type: 'headingText',
       validation: (rule) => rule.required().max(80),
     }),
     defineField({

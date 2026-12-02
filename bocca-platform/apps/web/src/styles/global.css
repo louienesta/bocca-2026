@@ -119,6 +119,7 @@
   h5 {
     font-family: var(--font-display);
     font-weight: 400;
+    white-space: pre-line;
   }
   h1 {
     font-size: var(--text-heading-1);
@@ -145,6 +146,7 @@
     font-size: var(--text-heading-6);
     font-weight: 500;
     line-height: var(--text-heading-6--line-height);
+    white-space: pre-line;
   }
   p {
     font-size: var(--text-body);

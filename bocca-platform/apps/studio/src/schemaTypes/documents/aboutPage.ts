@@ -41,7 +41,7 @@ export const aboutPage = defineType({
     defineField({
       name: 'heading',
       title: 'Sidens overskrift',
-      type: 'string',
+      type: 'headingText',
       group: 'content',
       validation: (rule) => rule.required().max(80),
     }),
@@ -62,7 +62,7 @@ export const aboutPage = defineType({
         defineField({
           name: 'heading',
           title: 'Overskrift',
-          type: 'string',
+          type: 'headingText',
           validation: (rule) => rule.required().max(100),
         }),
         defineField({
@@ -105,7 +105,7 @@ export const aboutPage = defineType({
         defineField({
           name: 'heading',
           title: 'Overskrift',
-          type: 'string',
+          type: 'headingText',
           validation: (rule) => rule.required().max(100),
         }),
         defineField({
@@ -127,7 +127,7 @@ export const aboutPage = defineType({
         defineField({
           name: 'heading',
           title: 'Overskrift',
-          type: 'string',
+          type: 'headingText',
           validation: (rule) => rule.required().max(100),
         }),
         defineField({
@@ -167,7 +167,7 @@ export const aboutPage = defineType({
         defineField({
           name: 'heading',
           title: 'Overskrift',
-          type: 'string',
+          type: 'headingText',
           validation: (rule) => rule.required().max(80),
         }),
         defineField({
@@ -203,7 +203,7 @@ export const aboutPage = defineType({
     defineField({
       name: 'teamHeading',
       title: 'Overskrift til medarbejdere',
-      type: 'string',
+      type: 'headingText',
       group: 'team',
       validation: (rule) => rule.required().max(80),
     }),

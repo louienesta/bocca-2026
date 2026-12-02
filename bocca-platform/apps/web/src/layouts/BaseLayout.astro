@@ -28,6 +28,7 @@ const resolvedRobots =
   import.meta.env.PUBLIC_SITE_ENV === 'production'
     ? robots
     : 'noindex, nofollow';
+const documentTitle = title.replace(/\s+/g, ' ').trim();
 ---
 
 <!doctype html>
@@ -45,7 +46,7 @@ const resolvedRobots =
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <title>{documentTitle}</title>
   </head>
   <body>
     <a class="sr-only focus:not-sr-only" href="#main-content">

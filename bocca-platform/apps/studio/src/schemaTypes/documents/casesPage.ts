@@ -17,7 +17,7 @@ export const casesPage = defineType({
     defineField({
       name: 'heading',
       title: 'Overskrift',
-      type: 'string',
+      type: 'headingText',
       group: 'content',
       validation: (rule) => rule.required().max(80),
     }),
