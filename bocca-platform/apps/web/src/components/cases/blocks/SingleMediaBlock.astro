@@ -8,6 +8,10 @@ export interface Props {
 }
 
 const { block } = Astro.props as Props;
+const hasMedia = Boolean(
+  (block.media?.mediaType === 'image' && block.media.image?.asset) ||
+  (block.media?.mediaType === 'video' && block.media.videoUrl),
+);
 ---
 
 <section
@@ -17,7 +21,7 @@ const { block } = Astro.props as Props;
 >
   <SanityMedia
     media={block.media ?? null}
-    ratio="landscape"
+    ratio={hasMedia ? 'free' : 'landscape'}
     class="case-block__single-media"
     sizes="(max-width: 45rem) calc(100vw - 3rem), 82vw"
   />
@@ -33,6 +37,13 @@ const { block } = Astro.props as Props;
 
   .case-block > :global(.case-block__single-media) {
     grid-column: 2 / 12;
+  }
+
+  .case-block > :global(.case-block__single-media > img),
+  .case-block > :global(.case-block__single-media > video) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   @media (max-width: 64rem) {
