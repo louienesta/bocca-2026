@@ -149,7 +149,8 @@ const ratioFor = (index: number) =>
       grid-template-columns: 100%;
     }
 
-    .cases-overview__row > :global(.case-card-shell) {
+    .cases-overview__row > :global(.case-card-shell:first-child),
+    .cases-overview__row > :global(.case-card-shell:nth-child(2)) {
       grid-column: 1 / -1;
     }
 
