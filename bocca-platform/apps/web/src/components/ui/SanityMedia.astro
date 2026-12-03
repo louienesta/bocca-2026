@@ -32,7 +32,7 @@ const ratioValues = {
   free: undefined,
 };
 const aspectRatio = ratioValues[ratio];
-const widths = [480, 768, 1200, 1600];
+const widths = [480, 768, 1200, 1600, 2000, 2400, 3200];
 const imageUrl = (image: CmsMedia['image'], width: number) =>
   getSanityImageUrl(image, {
     width,
@@ -41,7 +41,6 @@ const imageUrl = (image: CmsMedia['image'], width: number) =>
       : {}),
     fit,
   });
-const imageSrc = imageUrl(media.image, 1200);
 const dimensions = media.image?.asset?.metadata?.dimensions;
 const imageWidth = dimensions?.width
   ? Math.max(
@@ -65,8 +64,22 @@ const imageHeight = dimensions?.height
       ),
     )
   : undefined;
+// Don't advertise a srcset width that the original (after cropping) can't supply.
+const sourceWidth = imageWidth
+  ? Math.floor(
+      fit === 'cover' && aspectRatio && imageHeight
+        ? Math.min(imageWidth, imageHeight * aspectRatio)
+        : imageWidth,
+    )
+  : undefined;
+const largestWidth = Math.max(1, Math.min(sourceWidth ?? 3200, 3200));
+const imageWidths = [
+  ...widths.filter((width) => width < largestWidth),
+  largestWidth,
+];
+const imageSrc = imageUrl(media.image, Math.min(1200, largestWidth));
 const imageSrcset = media.image
-  ? widths
+  ? imageWidths
       .map((width) => {
         const url = imageUrl(media.image, width);
         return url ? `${url} ${width}w` : undefined;
