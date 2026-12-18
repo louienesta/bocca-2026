@@ -213,6 +213,8 @@ export const CASE_STUDIES_QUERY = `
       _key,
       _type,
       backgroundColor,
+      removeTopPadding,
+      removeBottomPadding,
       _type == "caseMediaSingle" => {
         media{${MEDIA_PROJECTION}}
       },

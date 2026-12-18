@@ -167,32 +167,37 @@ interface CaseBlockBase {
   backgroundColor?: string;
 }
 
-export interface CaseMediaSingleBlock extends CaseBlockBase {
+interface CaseMediaBlockBase extends CaseBlockBase {
+  removeTopPadding?: boolean;
+  removeBottomPadding?: boolean;
+}
+
+export interface CaseMediaSingleBlock extends CaseMediaBlockBase {
   _type: 'caseMediaSingle';
   media?: CmsMedia | null;
 }
 
-export interface CaseMediaSplitBlock extends CaseBlockBase {
+export interface CaseMediaSplitBlock extends CaseMediaBlockBase {
   _type: 'caseMediaSplit';
   leftMedia?: CmsMedia | null;
   rightMedia?: CmsMedia | null;
 }
 
-export interface CaseMediaHorizontalBlock extends CaseBlockBase {
+export interface CaseMediaHorizontalBlock extends CaseMediaBlockBase {
   _type: 'caseMediaHorizontal';
   leftMedia?: CmsMedia | null;
   centerMedia?: CmsMedia | null;
   rightMedia?: CmsMedia | null;
 }
 
-export interface CaseMediaEditorialBlock extends CaseBlockBase {
+export interface CaseMediaEditorialBlock extends CaseMediaBlockBase {
   _type: 'caseMediaEditorial';
   topLeftMedia?: CmsMedia | null;
   bottomLeftMedia?: CmsMedia | null;
   rightMedia?: CmsMedia | null;
 }
 
-export interface CaseMediaTextBlock extends CaseBlockBase {
+export interface CaseMediaTextBlock extends CaseMediaBlockBase {
   _type: 'caseMediaText';
   textColor?: string | null;
   media?: CmsMedia | null;

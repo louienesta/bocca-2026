@@ -1,5 +1,6 @@
 import { defineField, defineType } from 'sanity';
 import { caseBackgroundColorField } from './caseBackgroundColor';
+import { caseMediaSpacingFields } from './caseMediaSpacing';
 
 export const caseMediaSplit = defineType({
   name: 'caseMediaSplit',
@@ -7,6 +8,7 @@ export const caseMediaSplit = defineType({
   type: 'object',
   fields: [
     caseBackgroundColorField('backgroundColor'),
+    ...caseMediaSpacingFields,
     defineField({
       name: 'leftMedia',
       title: 'Venstre medie',

@@ -68,3 +68,22 @@ export function getCaseSectionStyle(
   );
   return `--case-section-background:${backgroundColor};--case-section-foreground:${foregroundColor}`;
 }
+
+export function getCaseMediaBlockStyle(
+  block: {
+    backgroundColor?: string | null;
+    textColor?: string | null;
+    removeTopPadding?: boolean;
+    removeBottomPadding?: boolean;
+  },
+  fallback: string,
+): string {
+  const sectionStyle = getCaseSectionStyle(
+    block.backgroundColor,
+    fallback,
+    block.textColor,
+  );
+  const topPadding = block.removeTopPadding ? ';padding-top:0' : '';
+  const bottomPadding = block.removeBottomPadding ? ';padding-bottom:0' : '';
+  return `${sectionStyle}${topPadding}${bottomPadding}`;
+}

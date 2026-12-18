@@ -1,6 +1,6 @@
 ---
 import type { CaseMediaEditorialBlock } from '../../../lib/sanity/types';
-import { getCaseSectionStyle } from '../../../lib/caseSectionColor';
+import { getCaseMediaBlockStyle } from '../../../lib/caseSectionColor';
 import SanityMedia from '../../ui/SanityMedia.astro';
 
 export interface Props {
@@ -12,7 +12,7 @@ const { block } = Astro.props as Props;
 
 <section
   class="case-block case-block--editorial case-section"
-  style={getCaseSectionStyle(block.backgroundColor, '#faf4f0')}
+  style={getCaseMediaBlockStyle(block, '#faf4f0')}
   aria-label="Case-medier"
 >
   <div class="case-block__editorial-stack">

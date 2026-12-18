@@ -1,6 +1,6 @@
 ---
 import type { CaseMediaSingleBlock } from '../../../lib/sanity/types';
-import { getCaseSectionStyle } from '../../../lib/caseSectionColor';
+import { getCaseMediaBlockStyle } from '../../../lib/caseSectionColor';
 import SanityMedia from '../../ui/SanityMedia.astro';
 
 export interface Props {
@@ -16,7 +16,7 @@ const hasMedia = Boolean(
 
 <section
   class="case-block case-block--single case-section"
-  style={getCaseSectionStyle(block.backgroundColor, '#faf4f0')}
+  style={getCaseMediaBlockStyle(block, '#faf4f0')}
   aria-label="Case-medie"
 >
   <SanityMedia
