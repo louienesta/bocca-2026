@@ -242,6 +242,12 @@ export const CASE_STUDIES_QUERY = `
         textColor,
         heading,
         body
+      },
+      _type == "caseQuote" => {
+        textColor,
+        quote,
+        author,
+        authorRole
       }
     },
     seo{

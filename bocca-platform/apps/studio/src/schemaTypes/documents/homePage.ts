@@ -75,7 +75,7 @@ export const homePage = defineType({
       name: 'clientLogos',
       title: 'Kundelogoer',
       description:
-        'Logoerne vises i en langsomt bevægende række efter heroen. Tilføj og sortér de rigtige logoer her. Indtil da vises neutrale pladsholdere.',
+        'Logoerne vises i en langsomt bevægende række efter heroen. Hvis listen er tom, vises logoerne fra det godkendte Figma-design.',
       type: 'array',
       of: [{ type: 'clientLogo' }],
     }),

@@ -212,13 +212,22 @@ export interface CaseTextSplitBlock extends CaseBlockBase {
   body: string;
 }
 
+export interface CaseQuoteBlock extends CaseBlockBase {
+  _type: 'caseQuote';
+  textColor?: string | null;
+  quote: string;
+  author: string;
+  authorRole?: string | null;
+}
+
 export type CaseContentBlock =
   | CaseMediaSingleBlock
   | CaseMediaSplitBlock
   | CaseMediaHorizontalBlock
   | CaseMediaEditorialBlock
   | CaseMediaTextBlock
-  | CaseTextSplitBlock;
+  | CaseTextSplitBlock
+  | CaseQuoteBlock;
 
 export interface CaseStudyData extends CaseCardData {
   contentBlocks: CaseContentBlock[];

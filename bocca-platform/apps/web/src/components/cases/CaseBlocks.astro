@@ -6,6 +6,7 @@ import MediaTextBlock from './blocks/MediaTextBlock.astro';
 import SingleMediaBlock from './blocks/SingleMediaBlock.astro';
 import SplitMediaBlock from './blocks/SplitMediaBlock.astro';
 import TextSplitBlock from './blocks/TextSplitBlock.astro';
+import QuoteBlock from './blocks/QuoteBlock.astro';
 
 export interface Props {
   blocks?: CaseContentBlock[] | null;
@@ -28,5 +29,7 @@ const { blocks = [] } = Astro.props as Props;
       return <MediaTextBlock block={block} />;
     case 'caseTextSplit':
       return <TextSplitBlock block={block} />;
+    case 'caseQuote':
+      return <QuoteBlock block={block} />;
   }
 })}

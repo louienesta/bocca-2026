@@ -12,6 +12,7 @@ import { caseMediaHorizontal } from './objects/caseMediaHorizontal';
 import { caseMediaSingle } from './objects/caseMediaSingle';
 import { caseMediaSplit } from './objects/caseMediaSplit';
 import { caseMediaText } from './objects/caseMediaText';
+import { caseQuote } from './objects/caseQuote';
 import { caseTextSplit } from './objects/caseTextSplit';
 import { clientLogo } from './objects/clientLogo';
 import { headingText } from './objects/headingText';
@@ -37,6 +38,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   caseMediaHorizontal,
   caseMediaEditorial,
   caseMediaText,
+  caseQuote,
   caseTextSplit,
   clientLogo,
   headingText,
