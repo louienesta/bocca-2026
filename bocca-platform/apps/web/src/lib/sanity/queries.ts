@@ -312,6 +312,11 @@ export const ABOUT_PAGE_QUERY = `
         media{${MEDIA_PROJECTION}}
       },
       friendsBody,
+      partnerSection{
+        heading,
+        introduction,
+        entries[defined(name) && defined(description)]{name, description, website}
+      },
       teamHeading,
       "employees": employees[]->{${EMPLOYEE_PROJECTION}},
       seo{

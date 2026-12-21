@@ -1,0 +1,138 @@
+---
+import type { AboutPartnerSection } from '../../lib/sanity/types';
+
+interface Props {
+  content: AboutPartnerSection | null;
+}
+
+const { content } = Astro.props;
+const heading = content?.heading?.trim() || 'Samarbejdspartnere';
+const introduction = content?.introduction?.trim();
+const partners = (content?.entries ?? [])
+  .filter((partner) => partner.name.trim() && partner.description.trim())
+  .map(({ name, description, website }) => {
+    const url = website && URL.canParse(website) ? new URL(website) : null;
+
+    return {
+      name: name.trim(),
+      description: description.trim(),
+      website:
+        url && ['http:', 'https:'].includes(url.protocol)
+          ? url.href
+          : undefined,
+    };
+  });
+
+const isPreview =
+  import.meta.env.DEV || import.meta.env.PUBLIC_SITE_ENV === 'staging';
+const showPlaceholder = isPreview && partners.length === 0;
+const previewPartners = [1, 2, 3].map((number) => ({
+  name: `Samarbejdspartner ${number}`,
+  description: 'Her vises en kort præsentation af samarbejdspartneren.',
+  website: undefined,
+}));
+---
+
+{(partners.length > 0 || showPlaceholder) && (
+  <section class="about-partners" aria-labelledby="partners-heading">
+    <header class="about-partners__intro">
+      <h2 id="partners-heading">{heading}</h2>
+      {introduction && <p class="type-body-lg">{introduction}</p>}
+      {showPlaceholder && (
+        <p>Forhåndsvisning · Tilføj partnerprofiler i Sanity.</p>
+      )}
+    </header>
+
+    <ul class="about-partners__list" role="list">
+      {(showPlaceholder ? previewPartners : partners).map((partner) => (
+        <li class="about-partners__profile">
+          <h3>{partner.name}</h3>
+          <p>{partner.description}</p>
+          {partner.website && (
+            <a href={partner.website}>Besøg {partner.name}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .about-partners {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    gap: clamp(2rem, 3.33vw, 4rem) var(--grid-gutter);
+    padding: var(--spacing-section-sm) var(--page-gutter)
+      var(--spacing-section-lg);
+    background: var(--color-beige);
+  }
+
+  .about-partners__intro,
+  .about-partners__list {
+    grid-column: 2 / -2;
+    min-width: 0;
+  }
+
+  .about-partners__intro {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .about-partners__intro h2 {
+    font-size: var(--text-heading-4);
+  }
+
+  .about-partners p {
+    max-width: 64ch;
+    white-space: pre-line;
+  }
+
+  .about-partners__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-partners__profile {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.875rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+
+  .about-partners__profile h3 {
+    font-size: var(--text-heading-6);
+  }
+
+  .about-partners__profile a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 64rem) {
+    .about-partners__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .about-partners {
+      padding-block: 2rem 5rem;
+    }
+
+    .about-partners__intro,
+    .about-partners__list {
+      grid-column: 1 / -1;
+    }
+
+    .about-partners__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

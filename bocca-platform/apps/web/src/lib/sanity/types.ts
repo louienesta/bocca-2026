@@ -282,6 +282,18 @@ export interface AboutTeaserData {
   rightMedia?: CmsMedia | null;
 }
 
+export interface AboutPartner {
+  name: string;
+  description: string;
+  website?: string | null;
+}
+
+export interface AboutPartnerSection {
+  heading?: string | null;
+  introduction?: string | null;
+  entries?: AboutPartner[] | null;
+}
+
 export interface AboutPage {
   _id: string;
   heading: string;
@@ -290,6 +302,7 @@ export interface AboutPage {
   middleStory: AboutMiddleStory;
   finalStory: AboutStory;
   friendsBody: string;
+  partnerSection?: AboutPartnerSection | null;
   teamHeading: string;
   employees: EmployeeData[];
   seo?: DefaultSeo;

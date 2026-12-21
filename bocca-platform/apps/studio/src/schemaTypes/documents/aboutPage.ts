@@ -14,6 +14,7 @@ export const aboutPage = defineType({
     { name: 'content', title: 'Indhold', default: true },
     { name: 'teaser', title: 'Teaser' },
     { name: 'team', title: 'Medarbejdere' },
+    { name: 'partners', title: 'Samarbejdspartnere' },
     { name: 'seo', title: 'SEO' },
   ],
   initialValue: {
@@ -149,6 +150,64 @@ export const aboutPage = defineType({
       rows: 8,
       group: 'content',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'partnerSection',
+      title: 'Samarbejdspartnere',
+      description:
+        'Vises under BOCCA & Friends. Du kan trække profilerne i den ønskede rækkefølge.',
+      group: 'partners',
+      type: 'object',
+      fields: [
+        defineField({
+          name: 'heading',
+          title: 'Overskrift',
+          description: 'Hvis feltet er tomt, bruges “Samarbejdspartnere”.',
+          type: 'headingText',
+          validation: (rule) => rule.max(80),
+        }),
+        defineField({
+          name: 'introduction',
+          title: 'Introduktion (valgfri)',
+          type: 'text',
+          rows: 3,
+          validation: (rule) => rule.max(400),
+        }),
+        defineField({
+          name: 'entries',
+          title: 'Partnerprofiler',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              name: 'partnerProfile',
+              title: 'Partnerprofil',
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'name',
+                  title: 'Navn',
+                  type: 'string',
+                  validation: (rule) => rule.required().min(1).max(100),
+                }),
+                defineField({
+                  name: 'description',
+                  title: 'Kort beskrivelse',
+                  type: 'text',
+                  rows: 4,
+                  validation: (rule) => rule.required().min(1).max(600),
+                }),
+                defineField({
+                  name: 'website',
+                  title: 'Hjemmeside (valgfri)',
+                  type: 'url',
+                  validation: (rule) => rule.uri({ scheme: ['http', 'https'] }),
+                }),
+              ],
+              preview: { select: { title: 'name', subtitle: 'description' } },
+            }),
+          ],
+        }),
+      ],
     }),
     defineField({
       name: 'teaser',
