@@ -17,20 +17,24 @@ const hasFeaturedCases = visibleCases.length > 0;
 const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
 ---
 
-{hasFeaturedCases ? (
-  <Section
-    class="featured-cases"
-    spacing="none"
-    aria-labelledby="featured-cases-heading"
-  >
-    <Container>
-      <header class="featured-cases__header">
-        <h2 id="featured-cases-heading">{heading}</h2>
-        <Button href="/cases/" class="featured-cases__cta">
-          Se alle cases
-        </Button>
-      </header>
+<Section
+  class={
+    hasFeaturedCases
+      ? 'featured-cases featured-cases--with-grid'
+      : 'featured-cases'
+  }
+  spacing="none"
+  aria-labelledby="featured-cases-heading"
+>
+  <Container>
+    <header class="featured-cases__header">
+      <h2 id="featured-cases-heading">{heading}</h2>
+      <Button href="/cases/" class="featured-cases__cta">
+        Se alle cases
+      </Button>
+    </header>
 
+    {hasFeaturedCases && (
       <ul class="featured-cases__grid">
         {visibleCases.map((caseStudy, index) => (
           <CaseCard
@@ -40,18 +44,17 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
           />
         ))}
       </ul>
-    </Container>
-  </Section>
-) : (
-  <div class="featured-cases__standalone">
-    <Button href="/cases/">Se alle cases</Button>
-  </div>
-)}
+    )}
+  </Container>
+</Section>
 <CaseReveal />
 
 <style>
   :global(.featured-cases) {
     padding-top: 6rem;
+  }
+
+  :global(.featured-cases--with-grid) {
     padding-bottom: 8rem;
   }
 
@@ -64,7 +67,6 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
 
   .featured-cases__header {
     align-items: center;
-    margin-bottom: 4rem;
   }
 
   .featured-cases__header h2 {
@@ -76,14 +78,8 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
     justify-self: end;
   }
 
-  .featured-cases__standalone {
-    display: flex;
-    justify-content: center;
-    padding: 3rem var(--page-gutter) 0;
-  }
-
   .featured-cases__grid {
-    margin: 0;
+    margin: 4rem 0 0;
     padding: 0;
     row-gap: 8rem;
   }
@@ -113,8 +109,7 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
   }
 
   @media (max-width: 64rem) {
-    :global(.featured-cases) {
-      padding-top: 6rem;
+    :global(.featured-cases--with-grid) {
       padding-bottom: 4rem;
     }
 
@@ -128,13 +123,13 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 1.5rem;
-      margin-bottom: 3rem;
     }
 
     .featured-cases__grid {
       display: flex;
       flex-direction: column;
       gap: 4rem;
+      margin-top: 3rem;
     }
   }
 </style>
