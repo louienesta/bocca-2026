@@ -1,7 +1,6 @@
 ---
 import AboutFriends from '../components/about/AboutFriends.astro';
 import AboutMedia from '../components/about/AboutMedia.astro';
-import AboutPartners from '../components/about/AboutPartners.astro';
 import AboutStory from '../components/about/AboutStory.astro';
 import AboutTeam from '../components/about/AboutTeam.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -33,7 +32,6 @@ const description =
     <AboutStory page={page} />
     <AboutTeam heading={page.teamHeading} employees={page.employees} />
     <AboutFriends body={page.friendsBody} />
-    <AboutPartners content={page.partnerSection ?? null} />
   </main>
 </BaseLayout>
 
