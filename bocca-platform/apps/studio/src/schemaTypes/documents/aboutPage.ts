@@ -209,9 +209,9 @@ export const aboutPage = defineType({
     }),
     defineField({
       name: 'employees',
-      title: 'Medarbejdere og rækkefølge',
+      title: 'Medarbejdere',
       description:
-        'Vælg og sortér medarbejdere. Hvis listen er tom, vises alle publicerede medarbejdere alfabetisk.',
+        'Vælg, hvem der skal vises. Hvis listen er tom, vises alle publicerede medarbejdere. Medarbejdere vises alfabetisk efter det fulde navn.',
       type: 'array',
       group: 'team',
       of: [

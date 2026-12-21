@@ -15,6 +15,7 @@ export const projectDetail = defineType({
     defineField({
       name: 'value',
       title: 'Indhold',
+      description: 'Skriv én ydelse pr. linje, hvis betegnelsen er Ydelser.',
       type: 'text',
       rows: 2,
       validation: (rule) => rule.required().max(240),

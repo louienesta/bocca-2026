@@ -8,6 +8,10 @@ export interface Props {
 }
 
 const { heading, employees } = Astro.props as Props;
+const collator = new Intl.Collator('da');
+const sortedEmployees = [...employees].sort((a, b) =>
+  collator.compare(a.name, b.name),
+);
 const shadows = [
   'red',
   'blue',
@@ -23,7 +27,7 @@ const shadows = [
   <h2 id="team-heading">{heading}</h2>
   {employees.length > 0 && (
     <div class="about-team__grid">
-      {employees.map((employee, index) => (
+      {sortedEmployees.map((employee, index) => (
         <EmployeeCard
           employee={employee}
           shadow={shadows[index % shadows.length] ?? 'red'}

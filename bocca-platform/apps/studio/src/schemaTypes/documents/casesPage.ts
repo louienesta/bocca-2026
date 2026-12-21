@@ -23,10 +23,11 @@ export const casesPage = defineType({
     }),
     defineField({
       name: 'introduction',
-      title: 'Introduktion',
+      title: 'Standardbeskrivelse til søgemaskiner',
+      description: 'Vises ikke på siden. Bruges, hvis SEO-beskrivelsen er tom.',
       type: 'text',
       rows: 4,
-      group: 'content',
+      group: 'seo',
       validation: (rule) => rule.required().max(400),
     }),
     defineField({

@@ -20,7 +20,6 @@ const ratioFor = (index: number) =>
   <header class="cases-overview__header">
     <div class="cases-overview__intro">
       <h1 id="cases-overview-heading">{page.heading}</h1>
-      <p>{page.introduction}</p>
     </div>
   </header>
 
@@ -76,21 +75,11 @@ const ratioFor = (index: number) =>
   }
 
   .cases-overview__intro {
-    display: flex;
     grid-column: 2 / 10;
-    flex-direction: column;
-    gap: 1.5rem;
   }
 
   .cases-overview__intro h1 {
     font-size: 5rem;
-  }
-
-  .cases-overview__intro p {
-    max-width: 40rem;
-    opacity: 0.85;
-    font-size: 1.25rem;
-    line-height: 1.6;
   }
 
   .cases-overview__grid {

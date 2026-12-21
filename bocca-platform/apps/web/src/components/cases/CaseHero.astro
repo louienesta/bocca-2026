@@ -11,6 +11,14 @@ const details =
   caseStudy.projectDetails?.filter(
     (detail) => detail.label?.trim() && detail.value?.trim(),
   ) ?? [];
+
+const servicesFor = (label: string, value: string) =>
+  label.trim().toLocaleLowerCase('da') === 'ydelser'
+    ? value
+        .split(/\r?\n|\s+[–—-]\s+|•/)
+        .map((service) => service.trim())
+        .filter(Boolean)
+    : [];
 ---
 
 <section class="case-hero" aria-labelledby="case-title">
@@ -21,12 +29,25 @@ const details =
 
   {details.length > 0 && (
     <dl class="case-hero__details">
-      {details.map((detail) => (
-        <div>
-          <dt>{detail.label}</dt>
-          <dd>{detail.value}</dd>
-        </div>
-      ))}
+      {details.map((detail) => {
+        const services = servicesFor(detail.label, detail.value);
+        return (
+          <div>
+            <dt>{detail.label}</dt>
+            <dd>
+              {services.length > 1 ? (
+                <ul class="case-hero__services" role="list">
+                  {services.map((service) => (
+                    <li>{service}</li>
+                  ))}
+                </ul>
+              ) : (
+                detail.value
+              )}
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   )}
 </section>
@@ -86,6 +107,31 @@ const details =
     font-weight: 300;
     line-height: var(--text-body-lg--line-height);
     overflow-wrap: anywhere;
+  }
+
+  .case-hero__services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em 0.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case-hero__services li + li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+  }
+
+  .case-hero__services li + li::before {
+    width: 0.25em;
+    height: 0.25em;
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-bocca-red);
+    content: '';
+    transform: translateY(-0.15em);
   }
 
   @media (max-width: 64rem) {

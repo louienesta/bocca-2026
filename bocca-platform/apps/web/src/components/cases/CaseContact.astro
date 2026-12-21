@@ -37,19 +37,17 @@ const telephoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`;
   .case-contact {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    min-height: 56.25rem;
-    align-items: center;
+    align-items: start;
     background: var(--color-bordeaux);
     column-gap: var(--grid-gutter);
     color: var(--color-white);
-    padding: 9.25rem var(--page-gutter);
+    padding: 5rem var(--page-gutter);
   }
 
   .case-contact__content {
     display: grid;
     grid-column: 2 / 8;
-    align-self: stretch;
-    align-content: space-between;
+    gap: 1.5rem;
   }
 
   .case-contact__content h2 {
@@ -86,7 +84,6 @@ const telephoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`;
   @media (max-width: 45rem) {
     .case-contact {
       grid-template-columns: 1fr;
-      min-height: 0;
       gap: 4rem;
       padding-top: 5rem;
       padding-bottom: 5rem;
@@ -95,10 +92,6 @@ const telephoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`;
     .case-contact__content,
     .case-contact > :global(.case-contact__profile) {
       grid-column: 1;
-    }
-
-    .case-contact__content {
-      gap: 3rem;
     }
 
     .case-contact__content h2 {
