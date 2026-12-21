@@ -8,6 +8,10 @@ export interface Props {
 }
 
 const { content } = Astro.props as Props;
+const collator = new Intl.Collator('da');
+const items = [...content.items].sort((a, b) =>
+  collator.compare(a.heading, b.heading),
+);
 ---
 
 <Section class="services-accordion" aria-labelledby="services-heading">
@@ -19,7 +23,7 @@ const { content } = Astro.props as Props;
       </header>
 
       <div class="services-accordion__list">
-        {content.items.map((item) => (
+        {items.map((item) => (
           <details class="services-accordion__item" data-service-item>
             <summary>
               <h3>{item.heading}</h3>

@@ -23,7 +23,7 @@ function linkTarget(link: NavigationLink): string | undefined {
 }
 ---
 
-<header class="site-header">
+<header class="site-header" data-scroll-header>
   <nav class="site-navigation" aria-label="Primær navigation">
     <a
       class:list={[
@@ -82,6 +82,52 @@ function linkTarget(link: NavigationLink): string | undefined {
   </nav>
 </header>
 
+<script>
+  const header = document.querySelector<HTMLElement>('[data-scroll-header]');
+
+  if (header) {
+    const scrollThreshold = 8;
+    const scrollPosition = () => {
+      const scroller = document.scrollingElement;
+      const max = scroller ? scroller.scrollHeight - scroller.clientHeight : 0;
+      return Math.max(0, Math.min(window.scrollY, max));
+    };
+
+    let anchor = scrollPosition();
+    let frame = 0;
+
+    const updateHeader = () => {
+      frame = 0;
+      const position = scrollPosition();
+      const hidden = header.hasAttribute('data-scroll-hidden');
+
+      if (
+        position <= scrollThreshold ||
+        (hidden && anchor - position >= scrollThreshold)
+      ) {
+        header.removeAttribute('data-scroll-hidden');
+        anchor = position;
+      } else if (!hidden && position - anchor >= scrollThreshold) {
+        header.setAttribute('data-scroll-hidden', '');
+        anchor = position;
+      } else {
+        // Accumulate small movements without reacting to jitter or rubber-banding.
+        anchor = hidden
+          ? Math.max(anchor, position)
+          : Math.min(anchor, position);
+      }
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!frame) frame = requestAnimationFrame(updateHeader);
+      },
+      { passive: true },
+    );
+  }
+</script>
+
 <style>
   .site-header {
     position: fixed;
@@ -91,6 +137,21 @@ function linkTarget(link: NavigationLink): string | undefined {
     left: 0;
     padding: 2rem var(--page-gutter);
     pointer-events: none;
+    transition: transform 300ms var(--ease-balanced);
+  }
+
+  .site-header[data-scroll-hidden]:not(:has(:focus-visible)) {
+    transform: translateY(-100%);
+  }
+
+  .site-header:has(:focus-visible) {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      transition: none;
+    }
   }
 
   .site-navigation {

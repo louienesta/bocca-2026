@@ -20,8 +20,8 @@ export const homeServices = defineType({
     }),
     defineField({
       name: 'items',
-      title: 'Services og rækkefølge',
-      description: 'Træk i listen for at ændre rækkefølgen på forsiden.',
+      title: 'Services',
+      description: 'Vises alfabetisk efter overskrift på forsiden.',
       type: 'array',
       of: [{ type: 'serviceItem' }],
       validation: (rule) => rule.required().min(1),
