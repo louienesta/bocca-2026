@@ -7,11 +7,27 @@ import AboutTeaser from '../components/about/AboutTeaser.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getAboutTeaser } from '../lib/sanity/aboutTeaser';
 import { getHomePage } from '../lib/sanity/homePage';
+import {
+  fallbackSiteSettings,
+  getSiteSettings,
+} from '../lib/sanity/siteSettings';
 
-const [page, teaser] = await Promise.all([getHomePage(), getAboutTeaser()]);
+const [page, teaser, settings] = await Promise.all([
+  getHomePage(),
+  getAboutTeaser(),
+  getSiteSettings(),
+]);
+const description =
+  page.hero.body ||
+  settings.defaultSeo.metaDescription?.trim() ||
+  fallbackSiteSettings.defaultSeo.metaDescription;
 ---
 
-<BaseLayout title="BOCCA — kreativt bureau" description={page.hero.body}>
+<BaseLayout
+  title="BOCCA — kreativt bureau"
+  description={description}
+  settings={settings}
+>
   <main id="main-content">
     <HomeHero content={page.hero} />
     <LogoTicker logos={page.clientLogos} />

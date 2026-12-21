@@ -58,7 +58,7 @@ export interface SiteSettings {
 
 export interface HomeHero {
   heading: string;
-  body: string;
+  body?: string | null;
   videoUrl?: string;
   videoMimeType?: string;
 }

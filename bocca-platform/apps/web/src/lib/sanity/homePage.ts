@@ -6,7 +6,6 @@ export const fallbackHomePage: HomePage = {
   _id: 'homePage-fallback',
   hero: {
     heading: 'Lorem ipsum dolor amet',
-    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
   },
   clientLogos: [],
   featuredCasesHeading: 'Udvalgte cases',
@@ -55,10 +54,11 @@ export async function getHomePage(): Promise<HomePage> {
 
   const page = await sanityClient.fetch<HomePage | null>(HOME_PAGE_QUERY);
 
-  if (!page?.hero?.heading || !page.hero.body) return fallbackHomePage;
+  if (!page?.hero?.heading) return fallbackHomePage;
 
   return {
     ...page,
+    hero: { ...page.hero, body: page.hero.body?.trim() || null },
     clientLogos:
       page.clientLogos?.filter(
         (logo) => logo?.name?.trim() && logo.image?.asset?.url,

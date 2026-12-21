@@ -14,10 +14,10 @@ export const homeHero = defineType({
     defineField({
       name: 'body',
       title: 'Introduktion',
-      description: 'Den korte tekst under overskriften.',
+      description: 'Valgfri tekst under overskriften.',
       type: 'text',
       rows: 4,
-      validation: (rule) => rule.required().max(280),
+      validation: (rule) => rule.max(280),
     }),
     defineField({
       name: 'video',

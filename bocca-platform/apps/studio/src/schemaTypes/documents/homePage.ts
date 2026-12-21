@@ -8,7 +8,6 @@ export const homePage = defineType({
     hero: {
       _type: 'homeHero',
       heading: 'Lorem ipsum dolor amet',
-      body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     },
     featuredCasesHeading: 'Udvalgte cases',
     services: {

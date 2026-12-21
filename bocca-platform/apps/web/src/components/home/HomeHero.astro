@@ -12,7 +12,7 @@ const { content } = Astro.props;
   <div class="home-hero__grid">
     <div class="home-hero__copy">
       <h1 id="home-hero-heading">{content.heading}</h1>
-      <p class="type-body-lg">{content.body}</p>
+      {content.body && <p class="type-body-lg">{content.body}</p>}
     </div>
 
     <div class="home-hero__media">
