@@ -1,4 +1,5 @@
 ---
+import { getContactEmail } from '../../lib/sanity/siteSettings';
 import type { NavigationLink, SiteSettings } from '../../lib/sanity/types';
 
 export interface Props {
@@ -7,6 +8,7 @@ export interface Props {
 
 const { settings } = Astro.props;
 const telephoneHref = `tel:${settings.phone.replace(/[^+\d]/g, '')}`;
+const email = getContactEmail(settings);
 
 function linkTarget(link: NavigationLink): string | undefined {
   return link.linkType === 'external' && link.openInNewTab
@@ -20,6 +22,7 @@ function linkTarget(link: NavigationLink): string | undefined {
     <address class="site-footer__address type-body-lg">
       {settings.address.mapUrl ? (
         <a
+          class="site-footer__location"
           href={settings.address.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -38,14 +41,8 @@ function linkTarget(link: NavigationLink): string | undefined {
         </>
       )}
       <a href={telephoneHref}>TLF: {settings.phone}</a>
+      <a href={`mailto:${email}`}>{email}</a>
     </address>
-
-    <div class="site-footer__contact">
-      <a class="site-footer__cta" href="/kontakt/">
-        <span>{settings.footerHeading}</span>
-        <img src="/brand/arrow-up-right.svg" alt="" width="62" height="62" />
-      </a>
-    </div>
 
     <div class="site-footer__logo" aria-hidden="true">
       <img src="/brand/bocca-logo.svg" alt="" width="236" height="64" />
@@ -104,63 +101,35 @@ function linkTarget(link: NavigationLink): string | undefined {
 
   .site-footer__address {
     display: flex;
-    grid-column: 1 / 5;
+    grid-column: 8 / -1;
+    grid-row: 1;
     flex-direction: column;
+    align-items: flex-end;
     align-self: start;
     gap: 0.15rem;
-    color: rgb(255 255 255 / 80%);
     font-style: normal;
+    text-align: right;
+    overflow-wrap: anywhere;
   }
 
   .site-footer__address a {
-    width: max-content;
     color: inherit;
     text-decoration: none;
   }
 
-  .site-footer__address a:first-child {
+  .site-footer__location {
     display: flex;
     flex-direction: column;
   }
 
-  .site-footer__address a:hover {
-    color: var(--color-white);
+  .site-footer__address a:hover,
+  .site-footer__address a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
-  .site-footer__contact {
-    display: flex;
-    grid-column: 9 / 13;
-    align-self: start;
-    justify-content: flex-end;
-  }
-
-  .site-footer__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-    font-family: var(--font-display);
-    font-size: var(--text-heading-4);
-    font-weight: 400;
-    line-height: 1.05;
-    text-align: right;
-    text-decoration: none;
-    white-space: pre-line;
-    transition: opacity var(--animate-duration-fast) ease;
-  }
-
-  .site-footer__cta:hover {
-    opacity: 0.75;
-  }
-
-  .site-footer__cta img {
-    width: 2.5rem;
-    height: 2.5rem;
-    flex: none;
+  .site-footer a:focus-visible {
+    outline-color: currentColor;
   }
 
   .site-footer__logo {
@@ -168,6 +137,7 @@ function linkTarget(link: NavigationLink): string | undefined {
     grid-column: 1 / 9;
     grid-row: 2;
     align-items: flex-end;
+    overflow: clip;
   }
 
   .site-footer__logo img {
@@ -224,40 +194,24 @@ function linkTarget(link: NavigationLink): string | undefined {
 
     .site-footer__inner {
       grid-template-columns: 1fr;
-      grid-template-rows: auto auto auto auto;
+      grid-template-rows: auto auto auto;
       gap: 2rem;
       padding-top: 3rem;
       padding-bottom: 2rem;
     }
 
     .site-footer__address,
-    .site-footer__contact,
     .site-footer__logo,
     .site-footer__links {
       grid-column: 1;
     }
 
     .site-footer__address {
-      grid-row: 1;
-    }
-
-    .site-footer__contact {
-      grid-row: 2;
-      justify-content: flex-start;
-    }
-
-    .site-footer__cta {
-      font-size: 2.25rem;
+      align-items: flex-start;
       text-align: left;
     }
 
-    .site-footer__cta img {
-      width: 1.75rem;
-      height: 1.75rem;
-    }
-
     .site-footer__logo {
-      grid-row: 3;
       margin-top: 1rem;
     }
 
@@ -266,7 +220,7 @@ function linkTarget(link: NavigationLink): string | undefined {
     }
 
     .site-footer__links {
-      grid-row: 4;
+      grid-row: 3;
       justify-self: start;
       justify-content: flex-start;
       margin-top: 0.5rem;

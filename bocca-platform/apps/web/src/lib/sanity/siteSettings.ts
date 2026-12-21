@@ -59,6 +59,12 @@ export const fallbackSiteSettings: SiteSettings = {
   },
 };
 
+export function getContactEmail(
+  settings: Pick<SiteSettings, 'contactPageEmail'>,
+): string {
+  return settings.contactPageEmail?.trim() || 'kontakt@bocca.dk';
+}
+
 function withFallbacks(settings: SiteSettings | null): SiteSettings {
   if (!settings) return fallbackSiteSettings;
 

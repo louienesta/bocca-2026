@@ -1,11 +1,11 @@
 ---
 import SanityMedia from '../components/ui/SanityMedia.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getSiteSettings } from '../lib/sanity/siteSettings';
+import { getContactEmail, getSiteSettings } from '../lib/sanity/siteSettings';
 
 const settings = await getSiteSettings();
 const { address, phone, contactPageImage } = settings;
-const email = settings.contactPageEmail?.trim() || 'kontakt@bocca.dk';
+const email = getContactEmail(settings);
 const introduction =
   settings.contactPageIntro?.trim() ||
   'Vil du vide mere, har du en opgave til os, eller skal vi arbejde sammen? Du er altid velkommen til at hive fat i os – så giver vi en kop kaffe og hvis vejret er godt, inviterer vi dig op på vores tagterrasse for at opleve Københavns nok bedste udsigt.';
