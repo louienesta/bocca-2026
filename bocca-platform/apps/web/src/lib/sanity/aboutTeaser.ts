@@ -4,7 +4,7 @@ import type { AboutTeaserData } from './types';
 
 export const fallbackAboutTeaser: AboutTeaserData = {
   heading: 'Mød BOCCA',
-  body: 'Vi er et kreativt bureau, der kombinerer strategi, design og nysgerrighed for at skabe kommunikation med retning.',
+  body: 'Vi hjælper vores kunder med at finde og fortælle deres historier. De bedste løsninger skaber vi sammen – i tætte og ærlige samarbejder.',
   buttonLabel: 'Mød os',
 };
 
@@ -19,7 +19,6 @@ export async function getAboutTeaser(): Promise<AboutTeaserData> {
     heading: teaser?.heading || fallbackAboutTeaser.heading,
     body: teaser?.body || fallbackAboutTeaser.body,
     buttonLabel: teaser?.buttonLabel || fallbackAboutTeaser.buttonLabel,
-    leftMedia: teaser?.leftMedia ?? null,
     rightMedia: teaser?.rightMedia ?? null,
   };
 }

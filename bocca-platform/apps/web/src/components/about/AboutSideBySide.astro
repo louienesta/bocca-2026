@@ -1,0 +1,101 @@
+---
+import type { CmsMedia } from '../../lib/sanity/types';
+import AboutMedia from './AboutMedia.astro';
+
+interface Props {
+  heading: string;
+  headingId?: string;
+  body: string;
+  media?: CmsMedia | null;
+  fallbackSrc: string;
+  fallbackAlt: string;
+}
+
+const { heading, headingId, body, media, fallbackSrc, fallbackAlt } =
+  Astro.props;
+const paragraphs =
+  body
+    ?.trim()
+    .split(/\n(?:\s*\n)+/)
+    .filter(Boolean) ?? [];
+---
+
+<div class="about-split">
+  <div class="about-split__copy">
+    <h2 id={headingId}>{heading}</h2>
+    <div class="about-split__body">
+      {paragraphs.map((paragraph) => (
+        <p class="type-body-lg">{paragraph}</p>
+      ))}
+    </div>
+    <slot />
+  </div>
+  <AboutMedia
+    media={media ?? null}
+    fallbackSrc={fallbackSrc}
+    fallbackAlt={fallbackAlt}
+    ratio="landscape"
+    corner="top-left"
+    class="about-split__media"
+    sizes="(max-width: 48rem) calc(100vw - 3rem), (max-width: 64rem) 55vw, 50vw"
+  />
+</div>
+
+<style>
+  .about-split {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    align-items: center;
+  }
+
+  .about-split__copy {
+    display: grid;
+    grid-column: 2 / 6;
+    justify-items: start;
+    gap: 1.5rem;
+    min-width: 0;
+    padding-right: clamp(0rem, 3.33vw, 4rem);
+  }
+
+  .about-split__copy h2 {
+    font-size: clamp(2rem, 2.8vw, 2.75rem);
+  }
+
+  .about-split__body {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .about-split > :global(.about-split__media) {
+    grid-column: 6 / 12;
+    width: 100%;
+  }
+
+  @media (max-width: 64rem) {
+    .about-split__copy {
+      grid-column: 1 / 6;
+      padding-right: 1.5rem;
+    }
+
+    .about-split > :global(.about-split__media) {
+      grid-column: 6 / 13;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .about-split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .about-split__copy,
+    .about-split > :global(.about-split__media) {
+      grid-column: 1;
+    }
+
+    .about-split__copy {
+      padding: 0;
+    }
+  }
+</style>

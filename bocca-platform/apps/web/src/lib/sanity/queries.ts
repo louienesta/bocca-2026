@@ -299,11 +299,7 @@ export const ABOUT_PAGE_QUERY = `
       _id,
       heading,
       introduction,
-      firstStory{
-        heading,
-        body,
-        media{${MEDIA_PROJECTION}}
-      },
+      "heroMedia": firstStory.media{${MEDIA_PROJECTION}},
       middleStory{
         heading,
         body,
@@ -340,7 +336,6 @@ export const ABOUT_TEASER_QUERY = `
     heading,
     body,
     buttonLabel,
-    leftMedia{${MEDIA_PROJECTION}},
     rightMedia{${MEDIA_PROJECTION}}
   }
 `;

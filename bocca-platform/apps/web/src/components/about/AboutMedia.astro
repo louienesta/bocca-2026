@@ -11,6 +11,7 @@ export interface Props {
   corner: MediaCorner;
   class?: string;
   sizes?: string;
+  loading?: 'eager' | 'lazy';
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   corner,
   class: className,
   sizes = '(max-width: 48rem) calc(100vw - 3rem), 50vw',
+  loading = 'lazy',
 } = Astro.props as Props;
 const hasMedia = Boolean(
   (media?.mediaType === 'image' && media.image?.asset) ||
@@ -34,9 +36,15 @@ const hasMedia = Boolean(
     ratio={ratio}
     class={className || ''}
     sizes={sizes}
+    loading={loading}
   />
 ) : (
   <Media ratio={ratio} corner={corner} class={className || ''}>
-    <img src={fallbackSrc} alt={fallbackAlt} loading="lazy" decoding="async" />
+    <img
+      src={fallbackSrc}
+      alt={fallbackAlt}
+      loading={loading}
+      decoding="async"
+    />
   </Media>
 )}

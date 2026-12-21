@@ -279,7 +279,6 @@ export interface AboutTeaserData {
   heading: string;
   body: string;
   buttonLabel: string;
-  leftMedia?: CmsMedia | null;
   rightMedia?: CmsMedia | null;
 }
 
@@ -287,7 +286,7 @@ export interface AboutPage {
   _id: string;
   heading: string;
   introduction: string;
-  firstStory: AboutStory;
+  heroMedia?: CmsMedia | null;
   middleStory: AboutMiddleStory;
   finalStory: AboutStory;
   friendsBody: string;

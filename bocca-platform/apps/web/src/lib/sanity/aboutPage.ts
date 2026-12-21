@@ -9,23 +9,19 @@ interface AboutPageQueryResult {
 
 export const fallbackAboutPage: AboutPage = {
   _id: 'aboutPage-fallback',
-  heading: 'Mød os',
+  heading: 'Mød BOCCA',
   introduction:
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.',
-  firstStory: {
-    heading: 'Vi tror på nærhed.',
-    body: 'De bedste løsninger opstår, når strategi og kreativitet arbejder tæt sammen. Derfor begynder vi med at lytte, stille spørgsmål og forstå den virkelighed, vores kunder og deres målgrupper befinder sig i. Det giver plads til idéer, der både kan mærkes og bruges.',
-  },
+    'Vi er et partnerdrevet reklamebureau.\nVi hjælper vores kunder med at finde, fortælle og formidle historier, som målgruppen husker.',
   middleStory: {
-    heading: 'Faglighed med personlighed.',
-    body: 'Vi er forskellige specialister med én fælles arbejdsform: høj faglighed, ærlig dialog og nysgerrighed gennem hele processen. Hos os møder du de mennesker, der faktisk løser opgaven — fra de første overvejelser til det færdige udtryk.',
+    heading: 'At samarbejde med BOCCA',
+    body: 'Et langt liv i branchen har gjort os meget bevidste om, at de mest værdiskabende fortællinger skabes som et resultat af tætte og transparente samarbejder.\n\nOg måske også derfor, at vi er så priviligerede, at vi har haft mange af vores kunder i over 10 år.',
   },
   finalStory: {
-    heading: 'Sammen gør vi en forskel.',
-    body: 'Vi tror ikke på standardløsninger. Vi tror på samarbejder, hvor den rigtige indsigt kan blive til en klar retning — og hvor en stærk idé kan leve på tværs af mennesker, kanaler og tid.',
+    heading: 'Det er nemt at være kunde hos BOCCA',
+    body: 'Vi stræber os på at være ligefremme og ukomplicerede i vores rådgivning, og vi nærer en uhørt omsorg for vores kunder.\n\nAf samme grund ser vi os selv som en stor familie med mange medlemmer og flere generationer. Og vi værdsætter de tætte faglige og venskabelige relationer, vi har med hinanden – og ikke mindst med vores kunder.',
   },
   friendsBody:
-    'På BOCCA arbejder vi sammen. Alt vi producerer er et resultat af mange dygtige menneskers indsatser og indsigter internt på BOCCA. Netop fordi vi ved, at samarbejde styrker os i alt vi skaber, omgiver vi os med gode og dygtige samarbejdspartnere. I indre København bor vi sammen med en række selvstændige fagfolk og firmaer, der alle er eksperter på hver deres felt, men som fællesnævner arbejder med markedsføring og kommunikation – det er dem vi kalder vores FRIENDS. Vi arbejder sammen om opgaver, når det giver mening (det gør det tit) og vi gør brug af hinandens viden og netværk.',
+    'På BOCCA arbejder vi sammen. Alt vi producerer er et resultat af mange dygtige menneskers indsats. Vi samler de rette mennesker omkring opgaven og trækker på et netværk af selvstændige specialister og bureauer, der supplerer vores egne kompetencer. Det er dem, vi kalder vores FRIENDS. Vi arbejder sammen om opgaver, når det giver mening og vi gør brug af hinandens viden og netværk.',
   teamHeading: 'Medarbejdere',
   employees: [],
 };
@@ -43,10 +39,6 @@ export async function getAboutPage(): Promise<AboutPage> {
     ...page,
     heading: page?.heading || fallbackAboutPage.heading,
     introduction: page?.introduction || fallbackAboutPage.introduction,
-    firstStory: {
-      ...fallbackAboutPage.firstStory,
-      ...page?.firstStory,
-    },
     middleStory: {
       ...fallbackAboutPage.middleStory,
       ...page?.middleStory,
