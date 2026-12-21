@@ -57,7 +57,17 @@ const addressLines = [address.street, `${address.postalCode} ${address.city}`];
         ratio="portrait"
         sizes="(max-width: 48rem) calc(100vw - 3rem), 42vw"
         loading="eager"
-      />
+      >
+        <img
+          slot="fallback"
+          class="contact-page__fallback-photo"
+          src="/images/about/office-3.jpg"
+          alt="En BOCCA-kollega taler i telefon ved et åbent vindue med udsigt til Marmorkirken"
+          width="1280"
+          height="853"
+          decoding="async"
+        />
+      </SanityMedia>
     </div>
   </main>
 </BaseLayout>
@@ -110,6 +120,10 @@ const addressLines = [address.street, `${address.postalCode} ${address.city}`];
   .contact-page__photo {
     grid-column: 7 / 12;
     min-width: 0;
+  }
+
+  .contact-page__fallback-photo {
+    object-position: 35% center;
   }
 
   @media (max-width: 64rem) {

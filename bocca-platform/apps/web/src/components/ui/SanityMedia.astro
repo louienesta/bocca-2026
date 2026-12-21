@@ -130,6 +130,8 @@ const poster = imageUrl(media.posterImage, 1200);
         />
       )}
     </video>
+  ) : Astro.slots.has('fallback') ? (
+    <slot name="fallback" />
   ) : (
     <span class="sanity-media__placeholder" aria-hidden="true"></span>
   )}
