@@ -27,24 +27,26 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
   aria-labelledby="featured-cases-heading"
 >
   <Container>
-    <header class="featured-cases__header">
-      <h2 id="featured-cases-heading">{heading}</h2>
-      <Button href="/cases/" class="featured-cases__cta">
-        Se alle cases
-      </Button>
-    </header>
+    <div class="featured-cases__layout">
+      <header class="featured-cases__header">
+        <h2 id="featured-cases-heading">{heading}</h2>
+        <Button href="/cases/" class="featured-cases__cta">
+          Se alle cases
+        </Button>
+      </header>
 
-    {hasFeaturedCases && (
-      <ul class="featured-cases__grid">
-        {visibleCases.map((caseStudy, index) => (
-          <CaseCard
-            caseStudy={caseStudy}
-            ratio={ratios[index] ?? 'landscape'}
-            position={index}
-          />
-        ))}
-      </ul>
-    )}
+      {hasFeaturedCases && (
+        <ul class="featured-cases__grid">
+          {visibleCases.map((caseStudy, index) => (
+            <CaseCard
+              caseStudy={caseStudy}
+              ratio={ratios[index] ?? 'landscape'}
+              position={index}
+            />
+          ))}
+        </ul>
+      )}
+    </div>
   </Container>
 </Section>
 <CaseReveal />
@@ -58,50 +60,54 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
     padding-bottom: 8rem;
   }
 
-  .featured-cases__header,
-  .featured-cases__grid {
+  .featured-cases__layout {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--grid-gutter);
   }
 
-  .featured-cases__header {
-    align-items: center;
+  .featured-cases__header,
+  .featured-cases__grid {
+    grid-column: 2 / -2;
   }
 
-  .featured-cases__header h2 {
-    grid-column: 2 / 8;
+  .featured-cases__header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
   }
 
   .featured-cases__header > :global(.featured-cases__cta) {
-    grid-column: 8 / 12;
-    justify-self: end;
+    margin-inline-start: auto;
   }
 
   .featured-cases__grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
     margin: 4rem 0 0;
     padding: 0;
-    row-gap: 8rem;
+    gap: 8rem var(--grid-gutter);
   }
 
   .featured-cases__grid > :global(.case-card-shell--0) {
     grid-row: 1;
-    grid-column: 2 / 7;
+    grid-column: 1 / 6;
   }
 
   .featured-cases__grid > :global(.case-card-shell--1) {
     grid-row: 1;
-    grid-column: 8 / 12;
+    grid-column: 7 / -1;
   }
 
   .featured-cases__grid > :global(.case-card-shell--2) {
     grid-row: 2;
-    grid-column: 2 / 6;
+    grid-column: 1 / 5;
   }
 
   .featured-cases__grid > :global(.case-card-shell--3) {
     grid-row: 2;
-    grid-column: 7 / 12;
+    grid-column: 6 / -1;
   }
 
   .featured-cases__grid > :global(.case-card-shell) {
@@ -113,16 +119,12 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
       padding-bottom: 4rem;
     }
 
-    :global(.featured-cases [data-container]) {
-      padding-right: 1.5rem;
-      padding-left: 1.5rem;
+    .featured-cases__layout {
+      display: block;
     }
 
-    .featured-cases__header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1.5rem;
+    :global(.featured-cases [data-container]) {
+      padding-inline: 1.5rem;
     }
 
     .featured-cases__grid {
@@ -130,6 +132,10 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
       flex-direction: column;
       gap: 4rem;
       margin-top: 3rem;
+    }
+
+    .featured-cases__grid > :global(.case-card-shell) {
+      align-self: stretch;
     }
   }
 </style>
