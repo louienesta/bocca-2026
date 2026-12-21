@@ -25,7 +25,7 @@ export const navigationLink = defineType({
         list: [
           { title: 'Intern side', value: 'internal' },
           { title: 'Ekstern side', value: 'external' },
-          { title: 'Åbn kontaktpanelet', value: 'contact' },
+          { title: 'Kontaktsiden', value: 'contact' },
         ],
       },
       validation: (rule) => rule.required(),
@@ -84,7 +84,7 @@ export const navigationLink = defineType({
         title: label || 'Link uden tekst',
         subtitle:
           linkType === 'contact'
-            ? 'Kontaktpanel'
+            ? 'Kontaktsiden'
             : linkType === 'external'
               ? externalUrl || 'Ekstern URL mangler'
               : internalPath || 'Intern sti mangler',

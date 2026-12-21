@@ -1,0 +1,139 @@
+---
+import SanityMedia from '../components/ui/SanityMedia.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteSettings } from '../lib/sanity/siteSettings';
+
+const settings = await getSiteSettings();
+const { address, phone, contactPageImage } = settings;
+const email = settings.contactPageEmail?.trim() || 'kontakt@bocca.dk';
+const introduction =
+  settings.contactPageIntro?.trim() ||
+  'Vil du vide mere, har du en opgave til os, eller skal vi arbejde sammen? Du er altid velkommen til at hive fat i os – så giver vi en kop kaffe og hvis vejret er godt, inviterer vi dig op på vores tagterrasse for at opleve Københavns nok bedste udsigt.';
+const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`;
+const addressLines = [address.street, `${address.postalCode} ${address.city}`];
+---
+
+<BaseLayout
+  title={`Kontakt — ${settings.siteName}`}
+  description={`Kontakt ${settings.siteName} på ${email} eller ${phone}. Find os på ${addressLines.join(', ')}.`}
+  settings={settings}
+>
+  <main id="main-content" class="contact-page">
+    <div class="contact-page__copy">
+      <h1>Kontakt</h1>
+      <p class="contact-page__intro type-body-lg">{introduction}</p>
+      <address class="contact-page__details type-body-lg">
+        {address.mapUrl ? (
+          <a class="contact-page__address" href={address.mapUrl}>
+            {addressLines.map((line) => (
+              <span>{line}</span>
+            ))}
+          </a>
+        ) : (
+          <div class="contact-page__address">
+            {addressLines.map((line) => (
+              <span>{line}</span>
+            ))}
+          </div>
+        )}
+        <span>
+          TLF: <a href={phoneHref}>{phone}</a>
+        </span>
+        <a href={`mailto:${email}`}>{email}</a>
+      </address>
+    </div>
+
+    <div class="contact-page__photo">
+      <SanityMedia
+        media={
+          contactPageImage?.asset
+            ? {
+                mediaType: 'image',
+                image: contactPageImage,
+                alt: contactPageImage.alt ?? '',
+              }
+            : null
+        }
+        ratio="portrait"
+        sizes="(max-width: 48rem) calc(100vw - 3rem), 42vw"
+        loading="eager"
+      />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .contact-page {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    column-gap: var(--grid-gutter);
+    min-height: min(100svh, 74.625rem);
+    padding: 10.5rem var(--page-gutter) 6rem;
+  }
+
+  .contact-page__copy {
+    display: grid;
+    grid-column: 2 / 7;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .contact-page__copy h1 {
+    font-size: var(--text-heading-2);
+  }
+
+  .contact-page__intro {
+    max-width: 40rem;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  .contact-page__details,
+  .contact-page__address {
+    display: grid;
+    gap: 0.1875rem;
+  }
+
+  .contact-page__details {
+    justify-items: start;
+    font-style: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-page__details a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .contact-page__photo {
+    grid-column: 7 / 12;
+    min-width: 0;
+  }
+
+  @media (max-width: 64rem) {
+    .contact-page__copy {
+      grid-column: 1 / 7;
+    }
+
+    .contact-page__photo {
+      grid-column: 7 / -1;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .contact-page {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      gap: 2.5rem;
+      padding-top: 8rem;
+      padding-bottom: 4rem;
+    }
+
+    .contact-page__copy,
+    .contact-page__photo {
+      grid-column: 1;
+    }
+  }
+</style>

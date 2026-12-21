@@ -11,7 +11,7 @@ export const SITE_SETTINGS_QUERY = `
       linkType,
       openInNewTab,
       "href": select(
-        linkType == "contact" => "#site-footer",
+        linkType == "contact" => "/kontakt/",
         linkType == "external" => externalUrl,
         internalPath
       )
@@ -22,7 +22,7 @@ export const SITE_SETTINGS_QUERY = `
       linkType,
       openInNewTab,
       "href": select(
-        linkType == "contact" => "#site-footer",
+        linkType == "contact" => "/kontakt/",
         linkType == "external" => externalUrl,
         internalPath
       )
@@ -33,13 +33,21 @@ export const SITE_SETTINGS_QUERY = `
       linkType,
       openInNewTab,
       "href": select(
-        linkType == "contact" => "#site-footer",
+        linkType == "contact" => "/kontakt/",
         linkType == "external" => externalUrl,
         internalPath
       )
     },
     footerHeading,
     caseContactHeading,
+    contactPageIntro,
+    contactPageEmail,
+    contactPageImage{
+      alt,
+      asset->{_id,url,metadata{dimensions}},
+      crop,
+      hotspot
+    },
     email,
     phone,
     address{

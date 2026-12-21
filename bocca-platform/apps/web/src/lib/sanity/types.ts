@@ -46,6 +46,9 @@ export interface SiteSettings {
   footerNavigation: NavigationLink[];
   footerHeading: string;
   caseContactHeading: string;
+  contactPageIntro?: string | null;
+  contactPageEmail?: string | null;
+  contactPageImage?: (SanityImageData & { alt?: string }) | null;
   email: string;
   phone: string;
   address: Address;

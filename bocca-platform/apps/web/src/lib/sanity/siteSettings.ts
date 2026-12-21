@@ -23,7 +23,7 @@ export const fallbackSiteSettings: SiteSettings = {
     {
       label: 'Kontakt',
       linkType: 'contact',
-      href: '#site-footer',
+      href: '/kontakt/',
       openInNewTab: false,
     },
   ],

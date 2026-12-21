@@ -9,7 +9,7 @@ const { settings } = Astro.props;
 const pathname = Astro.url.pathname;
 
 function isActive(link: NavigationLink): boolean {
-  if (link.linkType !== 'internal') return false;
+  if (link.linkType === 'external') return false;
 
   const linkPath = link.href.replace(/\/$/, '') || '/';
   const currentPath = pathname.replace(/\/$/, '') || '/';
@@ -38,17 +38,6 @@ function linkTarget(link: NavigationLink): string | undefined {
           : undefined
       }
       aria-current={isActive(settings.headerPrimaryLink) ? 'page' : undefined}
-      data-contact-trigger={
-        settings.headerPrimaryLink.linkType === 'contact' ? '' : undefined
-      }
-      aria-controls={
-        settings.headerPrimaryLink.linkType === 'contact'
-          ? 'contact-panel'
-          : undefined
-      }
-      aria-expanded={
-        settings.headerPrimaryLink.linkType === 'contact' ? 'false' : undefined
-      }
     >
       {settings.headerPrimaryLink.label}
     </a>
@@ -69,11 +58,6 @@ function linkTarget(link: NavigationLink): string | undefined {
           target={linkTarget(link)}
           rel={linkTarget(link) ? 'noopener noreferrer' : undefined}
           aria-current={isActive(link) ? 'page' : undefined}
-          data-contact-trigger={link.linkType === 'contact' ? '' : undefined}
-          aria-controls={
-            link.linkType === 'contact' ? 'contact-panel' : undefined
-          }
-          aria-expanded={link.linkType === 'contact' ? 'false' : undefined}
         >
           {link.label}
         </a>

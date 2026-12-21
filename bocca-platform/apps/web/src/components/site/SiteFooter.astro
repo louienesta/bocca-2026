@@ -15,15 +15,6 @@ function linkTarget(link: NavigationLink): string | undefined {
 }
 ---
 
-<button
-  class="contact-backdrop"
-  type="button"
-  aria-label="Luk kontaktoplysninger"
-  aria-hidden="true"
-  tabindex="-1"
-  data-contact-backdrop
-></button>
-
 <footer class="site-footer" id="site-footer" data-site-footer>
   <div class="site-footer__inner">
     <address class="site-footer__address type-body-lg">
@@ -50,16 +41,10 @@ function linkTarget(link: NavigationLink): string | undefined {
     </address>
 
     <div class="site-footer__contact">
-      <button
-        class="site-footer__cta"
-        type="button"
-        data-contact-trigger
-        aria-controls="contact-panel"
-        aria-expanded="false"
-      >
+      <a class="site-footer__cta" href="/kontakt/">
         <span>{settings.footerHeading}</span>
         <img src="/brand/arrow-up-right.svg" alt="" width="62" height="62" />
-      </button>
+      </a>
     </div>
 
     <div class="site-footer__logo" aria-hidden="true">
@@ -83,177 +68,23 @@ function linkTarget(link: NavigationLink): string | undefined {
       ))}
     </nav>
   </div>
-
-  <section
-    class="contact-panel"
-    id="contact-panel"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="contact-panel-title"
-    aria-hidden="true"
-    inert
-    data-contact-panel
-  >
-    <h2 class="sr-only" id="contact-panel-title">
-      Kontakt {settings.siteName}
-    </h2>
-    <button
-      class="contact-panel__close"
-      type="button"
-      aria-label="Luk kontaktoplysninger"
-      data-contact-close
-    >
-      ✕
-    </button>
-    <div class="contact-panel__content">
-      <p class="contact-panel__label">Telefon</p>
-      <a class="contact-panel__link" href={telephoneHref}>
-        {settings.phone}
-      </a>
-      <p class="contact-panel__label contact-panel__label--spaced">E-mail</p>
-      <a class="contact-panel__link" href={`mailto:${settings.email}`}>
-        {settings.email}
-      </a>
-    </div>
-  </section>
 </footer>
 
 <script>
   const footer = document.querySelector<HTMLElement>('[data-site-footer]');
-  const panel = document.querySelector<HTMLElement>('[data-contact-panel]');
-  const backdrop = document.querySelector<HTMLElement>(
-    '[data-contact-backdrop]',
-  );
-  const closeButton = document.querySelector<HTMLButtonElement>(
-    '[data-contact-close]',
-  );
-  const triggers = document.querySelectorAll<HTMLElement>(
-    '[data-contact-trigger]',
-  );
 
-  if (footer && panel && backdrop && closeButton && triggers.length) {
-    let returnFocus: HTMLElement | null = null;
-    let openWhenVisible = false;
-    let openedByHover = false;
-
-    const setOpen = (open: boolean, trigger?: HTMLElement) => {
-      if (open) returnFocus = trigger ?? returnFocus;
-
-      footer.dataset.contactOpen = String(open);
-      backdrop.dataset.open = String(open);
-      panel.setAttribute('aria-hidden', String(!open));
-      panel.inert = !open;
-      triggers.forEach((item) =>
-        item.setAttribute('aria-expanded', String(open)),
-      );
-
-      if (open) {
-        closeButton.focus({ preventScroll: true });
-      } else if (returnFocus) {
-        returnFocus.focus({ preventScroll: true });
-        returnFocus = null;
-      }
-    };
-
-    const footerObserver = new IntersectionObserver(
+  if (footer && 'IntersectionObserver' in window) {
+    footer.setAttribute('data-logo-reveal', '');
+    new IntersectionObserver(
       ([entry]) => {
-        if (!entry) return;
-
-        footer.classList.toggle('logo-visible', entry.isIntersecting);
-
-        if (entry.isIntersecting && openWhenVisible) {
-          openWhenVisible = false;
-          setOpen(true, returnFocus ?? undefined);
-        }
+        footer.classList.toggle('logo-visible', entry?.isIntersecting ?? false);
       },
       { threshold: 0.05 },
-    );
-
-    footerObserver.observe(footer);
-
-    triggers.forEach((trigger) => {
-      trigger.addEventListener('click', (event) => {
-        event.preventDefault();
-        openedByHover = false;
-        returnFocus = trigger;
-
-        const footerIsVisible =
-          footer.getBoundingClientRect().top < window.innerHeight;
-        if (!footerIsVisible) {
-          openWhenVisible = true;
-          footer.scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
-
-        setOpen(true, trigger);
-      });
-    });
-
-    const footerTrigger = footer.querySelector<HTMLElement>(
-      '[data-contact-trigger]',
-    );
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-    footerTrigger?.addEventListener('pointerenter', () => {
-      if (!finePointer.matches || footer.dataset.contactOpen === 'true') return;
-      openedByHover = true;
-      setOpen(true, footerTrigger);
-    });
-
-    footer.addEventListener('pointerleave', () => {
-      if (openedByHover) {
-        openedByHover = false;
-        setOpen(false);
-      }
-    });
-
-    closeButton.addEventListener('click', () => setOpen(false));
-    backdrop.addEventListener('click', () => setOpen(false));
-
-    panel.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        setOpen(false);
-        return;
-      }
-
-      if (event.key !== 'Tab') return;
-
-      const focusable = Array.from(
-        panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
-      );
-      const first = focusable[0];
-      const last = focusable.at(-1);
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    });
+    ).observe(footer);
   }
 </script>
 
 <style>
-  .contact-backdrop {
-    position: fixed;
-    z-index: 90;
-    inset: 0;
-    width: 100%;
-    border: 0;
-    background: var(--color-overlay);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 600ms var(--ease-expressive);
-  }
-
-  .contact-backdrop[data-open='true'] {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
   .site-footer {
     position: relative;
     z-index: 95;
@@ -317,6 +148,7 @@ function linkTarget(link: NavigationLink): string | undefined {
     font-weight: 400;
     line-height: 1.05;
     text-align: right;
+    text-decoration: none;
     white-space: pre-line;
     transition: opacity var(--animate-duration-fast) ease;
   }
@@ -346,7 +178,7 @@ function linkTarget(link: NavigationLink): string | undefined {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .site-footer__logo img {
+    .site-footer[data-logo-reveal] .site-footer__logo img {
       opacity: 0;
       transform: translateY(10rem);
       transition:
@@ -354,7 +186,7 @@ function linkTarget(link: NavigationLink): string | undefined {
         transform 1s var(--ease-expressive);
     }
 
-    .site-footer.logo-visible .site-footer__logo img {
+    .site-footer[data-logo-reveal].logo-visible .site-footer__logo img {
       opacity: 1;
       transform: translateY(0);
     }
@@ -381,76 +213,6 @@ function linkTarget(link: NavigationLink): string | undefined {
   }
 
   .site-footer__links a:hover {
-    opacity: 0.7;
-  }
-
-  .contact-panel {
-    position: absolute;
-    z-index: 20;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    width: 50%;
-    flex-direction: column;
-    justify-content: center;
-    padding: 2rem var(--page-gutter);
-    background: var(--color-bordeaux);
-    color: var(--color-beige);
-    transform: translateX(100%);
-    transition: transform 600ms var(--ease-expressive);
-  }
-
-  .site-footer[data-contact-open='true'] .contact-panel {
-    transform: translateX(0);
-  }
-
-  .contact-panel__close {
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    padding: 0.5rem;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-    font-size: 1.75rem;
-    opacity: 0.8;
-  }
-
-  .contact-panel__close:hover {
-    opacity: 1;
-  }
-
-  .contact-panel__content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .contact-panel__label {
-    color: var(--color-bocca-red);
-    font-size: 1.25rem;
-    font-weight: 500;
-  }
-
-  .contact-panel__label--spaced {
-    margin-top: 2rem;
-  }
-
-  .contact-panel__link {
-    width: max-content;
-    max-width: 100%;
-    color: inherit;
-    font-family: var(--font-display);
-    font-size: var(--text-heading-4);
-    line-height: 1.05;
-    overflow-wrap: anywhere;
-    text-decoration: none;
-    transition: opacity var(--animate-duration-fast) ease;
-  }
-
-  .contact-panel__link:hover {
     opacity: 0.7;
   }
 
@@ -508,14 +270,6 @@ function linkTarget(link: NavigationLink): string | undefined {
       justify-self: start;
       justify-content: flex-start;
       margin-top: 0.5rem;
-    }
-
-    .contact-panel {
-      width: 100%;
-    }
-
-    .contact-panel__link {
-      font-size: 2.25rem;
     }
   }
 </style>

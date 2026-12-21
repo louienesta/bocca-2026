@@ -10,6 +10,7 @@ export const siteSettings = defineType({
     { name: 'contact', title: 'Kontakt' },
     { name: 'seo', title: 'Standard-SEO' },
   ],
+  fieldsets: [{ name: 'contactPage', title: 'Kontaktsiden' }],
   initialValue: {
     siteName: 'BOCCA',
     footerHeading: 'Lad os tage en snak',
@@ -120,6 +121,43 @@ export const siteSettings = defineType({
       type: 'address',
       group: 'contact',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'contactPageIntro',
+      title: 'Introduktion',
+      description:
+        'Valgfri. Uden en tekst bruges standardteksten på kontaktsiden.',
+      type: 'text',
+      rows: 4,
+      group: 'contact',
+      fieldset: 'contactPage',
+      validation: (rule) => rule.max(600),
+    }),
+    defineField({
+      name: 'contactPageEmail',
+      title: 'E-mail på kontaktsiden',
+      description:
+        'Uden et valg vises kontakt@bocca.dk. Det ændrer ikke e-mailen på andre sider.',
+      type: 'string',
+      group: 'contact',
+      fieldset: 'contactPage',
+      validation: (rule) => rule.email(),
+    }),
+    defineField({
+      name: 'contactPageImage',
+      title: 'Billede på kontaktsiden',
+      type: 'image',
+      group: 'contact',
+      fieldset: 'contactPage',
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternativ tekst',
+          type: 'string',
+          validation: (rule) => rule.required().max(180),
+        }),
+      ],
     }),
     defineField({
       name: 'socialLinks',
