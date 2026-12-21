@@ -15,9 +15,10 @@ export const projectDetail = defineType({
     defineField({
       name: 'value',
       title: 'Indhold',
-      description: 'Skriv én ydelse pr. linje, hvis betegnelsen er Ydelser.',
+      description:
+        'Når betegnelsen er Ydelser: Skriv fx “Grafisk design”, tryk Enter, og skriv “Illustration” på næste linje. Sitet tilføjer automatisk de røde prikker mellem ydelserne.',
       type: 'text',
-      rows: 2,
+      rows: 4,
       validation: (rule) => rule.required().max(240),
     }),
   ],

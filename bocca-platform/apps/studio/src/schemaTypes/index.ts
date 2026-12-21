@@ -7,6 +7,7 @@ import { employee } from './documents/employee';
 import { homePage } from './documents/homePage';
 import { siteSettings } from './documents/siteSettings';
 import { address } from './objects/address';
+import { caseMediaDualText } from './objects/caseMediaDualText';
 import { caseMediaEditorial } from './objects/caseMediaEditorial';
 import { caseMediaHorizontal } from './objects/caseMediaHorizontal';
 import { caseMediaSingle } from './objects/caseMediaSingle';
@@ -38,6 +39,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   caseMediaHorizontal,
   caseMediaEditorial,
   caseMediaText,
+  caseMediaDualText,
   caseQuote,
   caseTextSplit,
   clientLogo,

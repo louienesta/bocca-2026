@@ -174,6 +174,7 @@ interface CaseMediaBlockBase extends CaseBlockBase {
 
 export interface CaseMediaSingleBlock extends CaseMediaBlockBase {
   _type: 'caseMediaSingle';
+  fullBleed?: boolean;
   media?: CmsMedia | null;
 }
 
@@ -205,6 +206,15 @@ export interface CaseMediaTextBlock extends CaseMediaBlockBase {
   body: string;
 }
 
+export interface CaseMediaDualTextBlock extends CaseMediaBlockBase {
+  _type: 'caseMediaDualText';
+  textColor?: string | null;
+  leftMedia?: CmsMedia | null;
+  rightMedia?: CmsMedia | null;
+  heading: string;
+  body: string;
+}
+
 export interface CaseTextSplitBlock extends CaseBlockBase {
   _type: 'caseTextSplit';
   textColor?: string | null;
@@ -226,6 +236,7 @@ export type CaseContentBlock =
   | CaseMediaHorizontalBlock
   | CaseMediaEditorialBlock
   | CaseMediaTextBlock
+  | CaseMediaDualTextBlock
   | CaseTextSplitBlock
   | CaseQuoteBlock;
 

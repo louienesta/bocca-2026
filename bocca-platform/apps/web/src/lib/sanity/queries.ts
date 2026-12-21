@@ -216,6 +216,7 @@ export const CASE_STUDIES_QUERY = `
       removeTopPadding,
       removeBottomPadding,
       _type == "caseMediaSingle" => {
+        fullBleed,
         media{${MEDIA_PROJECTION}}
       },
       _type == "caseMediaSplit" => {
@@ -234,6 +235,13 @@ export const CASE_STUDIES_QUERY = `
       },
       _type == "caseMediaText" => {
         media{${MEDIA_PROJECTION}},
+        textColor,
+        heading,
+        body
+      },
+      _type == "caseMediaDualText" => {
+        leftMedia{${MEDIA_PROJECTION}},
+        rightMedia{${MEDIA_PROJECTION}},
         textColor,
         heading,
         body

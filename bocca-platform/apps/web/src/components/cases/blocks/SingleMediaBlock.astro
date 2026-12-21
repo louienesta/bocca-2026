@@ -8,6 +8,7 @@ export interface Props {
 }
 
 const { block } = Astro.props as Props;
+const fullBleed = block.fullBleed === true;
 const hasMedia = Boolean(
   (block.media?.mediaType === 'image' && block.media.image?.asset) ||
   (block.media?.mediaType === 'video' && block.media.videoUrl),
@@ -15,15 +16,22 @@ const hasMedia = Boolean(
 ---
 
 <section
-  class="case-block case-block--single case-section"
+  class:list={[
+    'case-block case-block--single case-section',
+    { 'case-block--full-bleed': fullBleed },
+  ]}
   style={getCaseMediaBlockStyle(block, '#faf4f0')}
   aria-label="Case-medie"
 >
   <SanityMedia
-    media={block.media ?? null}
+    media={
+      fullBleed && block.media
+        ? { ...block.media, corner: 'none' }
+        : (block.media ?? null)
+    }
     ratio={hasMedia ? 'free' : 'landscape'}
     class="case-block__single-media"
-    sizes="(max-width: 45rem) calc(100vw - 3rem), 82vw"
+    sizes={fullBleed ? '100vw' : '(max-width: 45rem) calc(100vw - 3rem), 82vw'}
   />
 </section>
 
@@ -64,5 +72,10 @@ const hasMedia = Boolean(
     .case-block > :global(.case-block__single-media) {
       grid-column: 1;
     }
+  }
+
+  .case-block--full-bleed {
+    display: block;
+    padding: 0;
   }
 </style>

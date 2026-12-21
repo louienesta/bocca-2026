@@ -8,6 +8,14 @@ export const caseMediaSingle = defineType({
   type: 'object',
   fields: [
     caseBackgroundColorField('backgroundColor'),
+    defineField({
+      name: 'fullBleed',
+      title: 'Fyld blokken kant til kant',
+      description:
+        'Mediet går helt ud til alle kanter uden luft eller afrundede hjørner. Mediets eget format bevares.',
+      type: 'boolean',
+      initialValue: false,
+    }),
     ...caseMediaSpacingFields,
     defineField({
       name: 'media',

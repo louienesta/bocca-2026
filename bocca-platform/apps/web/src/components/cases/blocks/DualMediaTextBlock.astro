@@ -1,0 +1,70 @@
+---
+import type { CaseMediaDualTextBlock } from '../../../lib/sanity/types';
+import { getCaseMediaBlockStyle } from '../../../lib/caseSectionColor';
+import SanityMedia from '../../ui/SanityMedia.astro';
+
+export interface Props {
+  block: CaseMediaDualTextBlock;
+}
+
+const { block } = Astro.props as Props;
+const headingId = `case-block-heading-${block._key}`;
+const rightMedia = block.rightMedia ?? { mediaType: 'image' as const };
+const sizes = '(max-width: 48rem) calc(100vw - 3rem), 50vw';
+---
+
+<section
+  class="dual-media-text case-section"
+  style={getCaseMediaBlockStyle(block, '#faf4f0')}
+  aria-labelledby={headingId}
+>
+  <SanityMedia media={block.leftMedia ?? null} ratio="square" sizes={sizes} />
+  <div class="dual-media-text__story">
+    <SanityMedia
+      media={{ ...rightMedia, corner: rightMedia.corner ?? 'top-right' }}
+      ratio="landscape"
+      sizes={sizes}
+    />
+    <div class="dual-media-text__copy">
+      <h2 id={headingId}>{block.heading}</h2>
+      <p class="type-body-lg">{block.body}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dual-media-text {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--grid-gutter);
+    padding: 4rem var(--page-gutter);
+  }
+
+  .dual-media-text__story {
+    min-width: 0;
+  }
+
+  .dual-media-text__copy {
+    display: grid;
+    gap: 2rem;
+    padding-top: 4rem;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .dual-media-text__copy h2 {
+    font-size: var(--text-heading-4);
+  }
+
+  @media (max-width: 48rem) {
+    .dual-media-text {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dual-media-text__copy {
+      gap: 1.5rem;
+      padding-top: 2rem;
+    }
+  }
+</style>

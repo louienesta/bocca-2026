@@ -69,7 +69,7 @@ export const caseStudy = defineType({
       name: 'projectDetails',
       title: 'Projektdetaljer',
       description:
-        'Tilføj 2–4 frie par. Kunde og Ydelser er foreslået, men alle betegnelser kan ændres eller erstattes.',
+        'Tilføj 2–4 frie par, fx Kunde og Ydelser. Skriv én ydelse pr. linje under Ydelser. De røde prikker vises automatisk mellem ydelserne på sitet.',
       type: 'array',
       group: 'content',
       of: [defineArrayMember({ type: 'projectDetail' })],
@@ -112,6 +112,7 @@ export const caseStudy = defineType({
         defineArrayMember({ type: 'caseMediaHorizontal' }),
         defineArrayMember({ type: 'caseMediaEditorial' }),
         defineArrayMember({ type: 'caseMediaText' }),
+        defineArrayMember({ type: 'caseMediaDualText' }),
         defineArrayMember({ type: 'caseTextSplit' }),
         defineArrayMember({ type: 'caseQuote' }),
       ],

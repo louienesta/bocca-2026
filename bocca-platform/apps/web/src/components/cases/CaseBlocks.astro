@@ -1,5 +1,6 @@
 ---
 import type { CaseContentBlock } from '../../lib/sanity/types';
+import DualMediaTextBlock from './blocks/DualMediaTextBlock.astro';
 import EditorialMediaBlock from './blocks/EditorialMediaBlock.astro';
 import HorizontalMediaBlock from './blocks/HorizontalMediaBlock.astro';
 import MediaTextBlock from './blocks/MediaTextBlock.astro';
@@ -27,6 +28,8 @@ const { blocks = [] } = Astro.props as Props;
       return <EditorialMediaBlock block={block} />;
     case 'caseMediaText':
       return <MediaTextBlock block={block} />;
+    case 'caseMediaDualText':
+      return <DualMediaTextBlock block={block} />;
     case 'caseTextSplit':
       return <TextSplitBlock block={block} />;
     case 'caseQuote':
