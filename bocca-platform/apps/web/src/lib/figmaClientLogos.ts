@@ -242,4 +242,25 @@ export const figmaClientLogos: FigmaClientLogo[] = [
     height: 54,
     asset: asset('imgHorsholmMidtpunktLogo'),
   },
+  {
+    name: 'Sankt Lukas Fonden',
+    width: 298,
+    height: 67,
+    layers: [
+      {
+        asset: asset('skt-lukas-wordmark'),
+        x: 0,
+        y: 47.9561,
+        width: 298,
+        height: 19.0439,
+      },
+      {
+        asset: asset('skt-lukas-dove'),
+        x: 125.2366,
+        y: 0,
+        width: 40.0773,
+        height: 41.1054,
+      },
+    ],
+  },
 ];
