@@ -20,7 +20,7 @@ export const aboutPage = defineType({
   initialValue: {
     heading: 'Mød BOCCA',
     introduction:
-      'Vi er et partnerdrevet reklamebureau.\nVi hjælper vores kunder med at finde, fortælle og formidle historier, som målgruppen husker.',
+      'Vi er et partnerdrevet reklamebureau stiftet 1. januar 2002. Vi hjælper vores kunder med at finde, fortælle og formidle historier, som målgruppen husker.',
     middleStory: {
       heading: 'At samarbejde med BOCCA',
       body: 'Et langt liv i branchen har gjort os meget bevidste om, at de mest værdiskabende fortællinger skabes som et resultat af tætte og transparente samarbejder.\n\nOg måske også derfor, at vi er så priviligerede, at vi har haft mange af vores kunder i over 10 år.',
@@ -30,7 +30,7 @@ export const aboutPage = defineType({
       body: 'Vi stræber os på at være ligefremme og ukomplicerede i vores rådgivning, og vi nærer en uhørt omsorg for vores kunder.\n\nAf samme grund ser vi os selv som en stor familie med mange medlemmer og flere generationer. Og vi værdsætter de tætte faglige og venskabelige relationer, vi har med hinanden – og ikke mindst med vores kunder.',
     },
     friendsBody:
-      'På BOCCA arbejder vi sammen. Alt vi producerer er et resultat af mange dygtige menneskers indsats. Vi samler de rette mennesker omkring opgaven og trækker på et netværk af selvstændige specialister og bureauer, der supplerer vores egne kompetencer. Det er dem, vi kalder vores FRIENDS. Vi arbejder sammen om opgaver, når det giver mening og vi gør brug af hinandens viden og netværk.',
+      'På BOCCA arbejder vi sammen. Alt vi producerer er et resultat af mange dygtige menneskers indsats. Vi samler de rette mennesker omkring opgaven og trækker på et netværk af selvstændige specialister og bureauer, der supplerer vores egne kompetencer. Det er dem, vi kalder vores friends. Vi arbejder sammen om opgaver, når det giver mening og vi gør brug af hinandens viden og netværk.',
     teaser: initialTeaser,
     teamHeading: 'Medarbejdere',
   },

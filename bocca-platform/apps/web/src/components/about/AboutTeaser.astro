@@ -16,22 +16,24 @@ const { content } = Astro.props as Props;
     headingId="about-teaser-heading"
     body={content.body}
     media={content.rightMedia ?? null}
-    fallbackSrc="/images/about/office-7.jpg"
-    fallbackAlt="To BOCCA-kollegaer gennemgår kampagneplaner på en væg"
+    fallbackSrc="/images/about/office-4405.jpg"
+    fallbackAlt="Mathilde og Monica ved en tavle på BOCCAs kontor"
   >
-    <Button href="/moed-bocca/">{content.buttonLabel}</Button>
+    <Button href="/moed-bocca/" mobileTextLink>
+      {content.buttonLabel}
+    </Button>
   </AboutSideBySide>
 </section>
 
 <style>
   .about-teaser {
-    padding: var(--spacing-section-sm) var(--page-gutter) 7.5rem;
+    padding: 3.5rem var(--page-gutter) 6rem;
     background: var(--color-beige);
   }
 
   @media (max-width: 48rem) {
     .about-teaser {
-      padding-block: 4rem;
+      padding-block: 2.25rem 3rem;
     }
   }
 </style>

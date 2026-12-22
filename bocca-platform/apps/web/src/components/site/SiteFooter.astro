@@ -40,7 +40,7 @@ function linkTarget(link: NavigationLink): string | undefined {
           </span>
         </>
       )}
-      <a href={telephoneHref}>TLF: {settings.phone}</a>
+      <a href={telephoneHref}>{settings.phone}</a>
       <a href={`mailto:${email}`}>{email}</a>
     </address>
 
@@ -195,8 +195,8 @@ function linkTarget(link: NavigationLink): string | undefined {
     .site-footer__inner {
       grid-template-columns: 1fr;
       grid-template-rows: auto auto auto;
-      gap: 2rem;
-      padding-top: 3rem;
+      gap: 1.5rem;
+      padding-top: 2rem;
       padding-bottom: 2rem;
     }
 
@@ -211,10 +211,6 @@ function linkTarget(link: NavigationLink): string | undefined {
       text-align: left;
     }
 
-    .site-footer__logo {
-      margin-top: 1rem;
-    }
-
     .site-footer__logo img {
       height: clamp(5rem, 15vw, 8rem);
     }
@@ -223,7 +219,6 @@ function linkTarget(link: NavigationLink): string | undefined {
       grid-row: 3;
       justify-self: start;
       justify-content: flex-start;
-      margin-top: 0.5rem;
     }
   }
 </style>

@@ -61,6 +61,7 @@ const { block } = Astro.props as Props;
     font-size: var(--text-body-lg);
     font-weight: 300;
     line-height: 1.2;
+    text-align: center;
     white-space: pre-line;
   }
 
@@ -86,6 +87,10 @@ const { block } = Astro.props as Props;
   }
 
   @media (max-width: 48rem) {
+    .case-quote {
+      padding-block: 2.25rem;
+    }
+
     .case-quote__statement {
       gap: 0.25rem;
     }

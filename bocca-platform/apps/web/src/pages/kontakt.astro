@@ -1,4 +1,5 @@
 ---
+import SubpageHero from '../components/site/SubpageHero.astro';
 import SanityMedia from '../components/ui/SanityMedia.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getContactEmail, getSiteSettings } from '../lib/sanity/siteSettings';
@@ -11,17 +12,16 @@ const introduction =
   'Vil du vide mere, har du en opgave til os, eller skal vi arbejde sammen? Du er altid velkommen til at hive fat i os – så giver vi en kop kaffe og hvis vejret er godt, inviterer vi dig op på vores tagterrasse for at opleve Københavns nok bedste udsigt.';
 const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`;
 const addressLines = [address.street, `${address.postalCode} ${address.city}`];
+const addressDescription = addressLines.join(', ').replace(/\.$/, '');
 ---
 
 <BaseLayout
   title={`Kontakt — ${settings.siteName}`}
-  description={`Kontakt ${settings.siteName} på ${email} eller ${phone}. Find os på ${addressLines.join(', ')}.`}
+  description={`Kontakt ${settings.siteName} på ${email} eller ${phone}. Find os på ${addressDescription}.`}
   settings={settings}
 >
   <main id="main-content" class="contact-page">
-    <div class="contact-page__copy">
-      <h1>Kontakt</h1>
-      <p class="contact-page__intro type-body-lg">{introduction}</p>
+    <SubpageHero heading="Kontakt" introduction={introduction}>
       <address class="contact-page__details type-body-lg">
         {address.mapUrl ? (
           <a class="contact-page__address" href={address.mapUrl}>
@@ -36,15 +36,11 @@ const addressLines = [address.street, `${address.postalCode} ${address.city}`];
             ))}
           </div>
         )}
-        <span>
-          TLF: <a href={phoneHref}>{phone}</a>
-        </span>
+        <a href={phoneHref}>{phone}</a>
         <a href={`mailto:${email}`}>{email}</a>
       </address>
-    </div>
-
-    <div class="contact-page__photo">
       <SanityMedia
+        slot="media"
         media={
           contactPageImage?.asset
             ? {
@@ -54,13 +50,13 @@ const addressLines = [address.street, `${address.postalCode} ${address.city}`];
               }
             : null
         }
-        ratio="portrait"
-        sizes="(max-width: 48rem) calc(100vw - 3rem), 42vw"
+        ratio="landscape"
+        class="editorial-corner-tl"
+        sizes="(max-width: 48rem) calc(100vw - 3rem), 50vw"
         loading="eager"
       >
         <img
           slot="fallback"
-          class="contact-page__fallback-photo"
           src="/images/about/office-3.jpg"
           alt="En BOCCA-kollega taler i telefon ved et åbent vindue med udsigt til Marmorkirken"
           width="1280"
@@ -68,35 +64,13 @@ const addressLines = [address.street, `${address.postalCode} ${address.city}`];
           decoding="async"
         />
       </SanityMedia>
-    </div>
+    </SubpageHero>
   </main>
 </BaseLayout>
 
 <style>
   .contact-page {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
-    column-gap: var(--grid-gutter);
-    min-height: min(100svh, 74.625rem);
-    padding: 10.5rem var(--page-gutter) 6rem;
-  }
-
-  .contact-page__copy {
-    display: grid;
-    grid-column: 2 / 7;
-    justify-items: start;
-    gap: 1.5rem;
-  }
-
-  .contact-page__copy h1 {
-    font-size: var(--text-heading-2);
-  }
-
-  .contact-page__intro {
-    max-width: 40rem;
-    line-height: 1.6;
-    white-space: pre-line;
+    padding-bottom: clamp(2.5rem, 5vw, 6rem);
   }
 
   .contact-page__details,
@@ -113,41 +87,10 @@ const addressLines = [address.street, `${address.postalCode} ${address.city}`];
 
   .contact-page__details a {
     color: inherit;
-    text-decoration: underline;
     text-underline-offset: 0.15em;
   }
 
-  .contact-page__photo {
-    grid-column: 7 / 12;
-    min-width: 0;
-  }
-
-  .contact-page__fallback-photo {
-    object-position: 35% center;
-  }
-
-  @media (max-width: 64rem) {
-    .contact-page__copy {
-      grid-column: 1 / 7;
-    }
-
-    .contact-page__photo {
-      grid-column: 7 / -1;
-    }
-  }
-
-  @media (max-width: 48rem) {
-    .contact-page {
-      grid-template-columns: minmax(0, 1fr);
-      min-height: 0;
-      gap: 2.5rem;
-      padding-top: 8rem;
-      padding-bottom: 4rem;
-    }
-
-    .contact-page__copy,
-    .contact-page__photo {
-      grid-column: 1;
-    }
+  .contact-page__details a:is(:hover, :focus-visible) {
+    text-decoration: underline;
   }
 </style>

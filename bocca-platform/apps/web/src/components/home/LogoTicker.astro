@@ -59,7 +59,7 @@ const layerStyle = (layer: FigmaLogoLayer) => {
                     ? undefined
                     : `${logoSrc(logo, 240)} 240w, ${logoSrc(logo, 480)} 480w`
                 }
-                sizes="(max-width: 48rem) 5.25rem, 7rem"
+                sizes="(max-width: 48rem) 4.25rem, 7rem"
                 alt={logo.name}
                 loading="lazy"
                 decoding="async"
@@ -181,7 +181,7 @@ const layerStyle = (layer: FigmaLogoLayer) => {
     --logo-scale: 0.7;
     position: relative;
     display: flex;
-    height: 11.1875rem;
+    height: 10rem;
     align-items: center;
     overflow: hidden;
     background: var(--color-bordeaux);
@@ -272,17 +272,19 @@ const layerStyle = (layer: FigmaLogoLayer) => {
 
   @media (max-width: 48rem) {
     .logo-ticker {
-      --ticker-gap: 3rem;
-      height: 9rem;
+      --ticker-gap: 1.25rem;
+      --logo-scale: 0.48;
+      height: 5.25rem;
     }
 
     .logo-ticker__track {
-      padding-left: 1.5rem;
+      padding-left: 0.75rem;
     }
 
     .logo-ticker__slot--cms {
-      width: 5.25rem;
-      height: 2.8rem;
+      width: 4.25rem;
+      height: 2.5rem;
+      padding: 0.125rem;
     }
   }
 

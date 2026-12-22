@@ -1,0 +1,74 @@
+---
+interface Props {
+  heading: string;
+  introduction: string;
+}
+
+const { heading, introduction } = Astro.props;
+const hasMedia = Astro.slots.has('media');
+---
+
+<header class:list={['subpage-hero', { 'subpage-hero--split': hasMedia }]}>
+  <div class="subpage-hero__copy">
+    <h1>{heading}</h1>
+    <p class="type-body-lg">{introduction}</p>
+    <slot />
+  </div>
+  {hasMedia && (
+    <div class="subpage-hero__media">
+      <slot name="media" />
+    </div>
+  )}
+</header>
+
+<style>
+  .subpage-hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    column-gap: var(--grid-gutter);
+    padding: clamp(7rem, 9vw, 10.5rem) var(--page-gutter) 0;
+  }
+
+  .subpage-hero__copy {
+    display: grid;
+    grid-column: 1 / 9;
+    justify-items: start;
+    gap: 1.5rem;
+    padding-inline: clamp(0rem, 3.33vw, 4rem);
+  }
+
+  .subpage-hero--split .subpage-hero__copy {
+    grid-column: 1 / 7;
+  }
+
+  .subpage-hero__media {
+    grid-column: 7 / 13;
+    min-width: 0;
+  }
+
+  .subpage-hero h1 {
+    font-size: clamp(3rem, 4.5vw, 5rem);
+  }
+
+  .subpage-hero p {
+    max-width: 34rem;
+  }
+
+  @media (max-width: 48rem) {
+    .subpage-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    .subpage-hero .subpage-hero__copy,
+    .subpage-hero__media {
+      grid-column: 1;
+    }
+
+    .subpage-hero__copy {
+      gap: 1rem;
+      padding-inline: 0;
+    }
+  }
+</style>

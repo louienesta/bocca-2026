@@ -29,8 +29,8 @@ const middleParagraphs =
     <div class="story-dual__right">
       <AboutMedia
         media={page.middleStory.rightMedia ?? null}
-        fallbackSrc="/images/about/office-3.jpg"
-        fallbackAlt="En BOCCA-kollega taler i telefon ved et åbent vindue med udsigt til Marmorkirken"
+        fallbackSrc="/images/about/office-6.jpg"
+        fallbackAlt="En kollega går gennem BOCCAs kontor forbi indrammede plakater"
         ratio="landscape"
         corner="top-right"
         class="story-dual__media"
@@ -52,8 +52,10 @@ const middleParagraphs =
       heading={page.finalStory.heading}
       body={page.finalStory.body}
       media={page.finalStory.media ?? null}
-      fallbackSrc="/images/about/office-8.jpg"
-      fallbackAlt="En hånd skriver i en notesbog ved siden af en kop kaffe"
+      fallbackSrc="/images/about/office-1.jpg"
+      fallbackAlt="To kollegaer i samtale ved køkkenøen på BOCCAs kontor"
+      fallbackImageClass="about-story__kitchen-photo"
+      variant="story"
     />
   </article>
 </section>
@@ -61,31 +63,26 @@ const middleParagraphs =
 <style>
   .about-story {
     display: grid;
-    gap: 6rem;
-    padding: 6rem var(--page-gutter);
+    gap: 4rem;
+    padding: 4rem var(--page-gutter) 2rem;
     background: var(--color-beige);
   }
 
   .story-dual {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
     column-gap: var(--grid-gutter);
   }
 
-  .story-row {
-    display: grid;
-    min-height: 37.5rem;
-    align-items: center;
+  .story-row :global(.about-story__kitchen-photo) {
+    transform: scale(1.4);
+    transform-origin: 62% 83%;
   }
 
   .story-dual__body {
     display: grid;
     gap: 1rem;
-  }
-
-  .story-dual {
-    min-height: 55rem;
-    align-items: start;
   }
 
   .story-dual > :global(.story-dual__left) {
@@ -94,7 +91,9 @@ const middleParagraphs =
   }
 
   .story-dual__right {
+    display: grid;
     grid-column: 7 / 13;
+    gap: clamp(1.5rem, 3.33vw, 3rem);
     min-width: 0;
   }
 
@@ -105,7 +104,6 @@ const middleParagraphs =
   .story-dual__copy {
     display: grid;
     gap: 2rem;
-    padding-top: 4rem;
   }
 
   .story-dual__copy h2 {
@@ -114,15 +112,13 @@ const middleParagraphs =
 
   @media (max-width: 48rem) {
     .about-story {
-      gap: 4rem;
-      padding: 4rem var(--page-gutter);
+      gap: 2rem;
+      padding: 2rem var(--page-gutter) 1rem;
     }
 
-    .story-row,
     .story-dual {
       grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
-      min-height: 0;
+      gap: 1.5rem;
     }
 
     .story-dual > :global(.story-dual__left),
@@ -135,8 +131,7 @@ const middleParagraphs =
     }
 
     .story-dual__copy {
-      gap: 1.5rem;
-      padding-top: 2rem;
+      gap: 1rem;
     }
   }
 </style>

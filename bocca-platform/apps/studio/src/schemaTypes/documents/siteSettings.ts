@@ -14,7 +14,7 @@ export const siteSettings = defineType({
   initialValue: {
     siteName: 'BOCCA',
     footerHeading: 'Lad os tage en snak',
-    caseContactHeading: 'Har du en lignende opgave?\nLad os tage en snak.',
+    caseContactHeading: 'Har du en lignende opgave?\nLad os tage en snak',
   },
   fields: [
     defineField({

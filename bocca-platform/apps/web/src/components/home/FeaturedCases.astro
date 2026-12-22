@@ -30,7 +30,7 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
     <div class="featured-cases__layout">
       <header class="featured-cases__header">
         <h2 id="featured-cases-heading">{heading}</h2>
-        <Button href="/cases/" class="featured-cases__cta">
+        <Button href="/cases/" class="featured-cases__cta" mobileTextLink>
           Se alle cases
         </Button>
       </header>
@@ -57,7 +57,7 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
   }
 
   :global(.featured-cases--with-grid) {
-    padding-bottom: 8rem;
+    padding-bottom: 3rem;
   }
 
   .featured-cases__layout {
@@ -115,10 +115,6 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
   }
 
   @media (max-width: 64rem) {
-    :global(.featured-cases--with-grid) {
-      padding-bottom: 4rem;
-    }
-
     .featured-cases__layout {
       display: block;
     }
@@ -136,6 +132,31 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
 
     .featured-cases__grid > :global(.case-card-shell) {
       align-self: stretch;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    :global(.featured-cases) {
+      padding-top: 3rem;
+    }
+
+    :global(.featured-cases--with-grid) {
+      padding-bottom: 1.5rem;
+    }
+
+    .featured-cases__header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .featured-cases__header > :global(.featured-cases__cta) {
+      margin-inline-start: 0;
+    }
+
+    .featured-cases__grid {
+      gap: 2rem;
+      margin-top: 1.5rem;
     }
   }
 </style>

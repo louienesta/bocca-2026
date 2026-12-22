@@ -1,8 +1,8 @@
 ---
 import AboutFriends from '../components/about/AboutFriends.astro';
-import AboutMedia from '../components/about/AboutMedia.astro';
 import AboutStory from '../components/about/AboutStory.astro';
 import AboutTeam from '../components/about/AboutTeam.astro';
+import SubpageHero from '../components/site/SubpageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getAboutPage } from '../lib/sanity/aboutPage';
 
@@ -14,71 +14,9 @@ const description =
 
 <BaseLayout title={title} description={description}>
   <main id="main-content">
-    <header class="about-intro">
-      <div class="about-intro__content">
-        <h1>{page.heading}</h1>
-        <p class="type-body-lg">{page.introduction}</p>
-      </div>
-      <AboutMedia
-        media={page.heroMedia ?? null}
-        fallbackSrc="/images/about/office-4405.jpg"
-        fallbackAlt="To BOCCA-kollegaer ved en tavle på kontoret"
-        ratio="landscape"
-        corner="top-left"
-        class="about-intro__media"
-        loading="eager"
-      />
-    </header>
+    <SubpageHero heading={page.heading} introduction={page.introduction} />
     <AboutStory page={page} />
     <AboutTeam heading={page.teamHeading} employees={page.employees} />
     <AboutFriends body={page.friendsBody} />
   </main>
 </BaseLayout>
-
-<style>
-  .about-intro {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--grid-gutter);
-    align-items: center;
-    padding: clamp(7rem, 9vw, 10.5rem) var(--page-gutter) 0;
-    background: var(--color-beige);
-  }
-
-  .about-intro__content {
-    display: grid;
-    grid-column: 1 / 7;
-    gap: 1.5rem;
-    padding-inline: clamp(0rem, 3.33vw, 4rem);
-  }
-
-  .about-intro > :global(.about-intro__media) {
-    grid-column: 7 / 13;
-    width: 100%;
-  }
-
-  .about-intro h1 {
-    font-size: clamp(3rem, 4.5vw, 5rem);
-  }
-
-  .about-intro p {
-    max-width: 34rem;
-    white-space: pre-line;
-  }
-
-  @media (max-width: 48rem) {
-    .about-intro {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
-    }
-
-    .about-intro__content,
-    .about-intro > :global(.about-intro__media) {
-      grid-column: 1;
-    }
-
-    .about-intro__content {
-      padding-inline: 0;
-    }
-  }
-</style>

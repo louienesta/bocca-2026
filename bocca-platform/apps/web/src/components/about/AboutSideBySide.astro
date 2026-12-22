@@ -9,10 +9,20 @@ interface Props {
   media?: CmsMedia | null;
   fallbackSrc: string;
   fallbackAlt: string;
+  fallbackImageClass?: string;
+  variant?: 'teaser' | 'story';
 }
 
-const { heading, headingId, body, media, fallbackSrc, fallbackAlt } =
-  Astro.props;
+const {
+  heading,
+  headingId,
+  body,
+  media,
+  fallbackSrc,
+  fallbackAlt,
+  fallbackImageClass = '',
+  variant = 'teaser',
+} = Astro.props;
 const paragraphs =
   body
     ?.trim()
@@ -20,7 +30,7 @@ const paragraphs =
     .filter(Boolean) ?? [];
 ---
 
-<div class="about-split">
+<div class:list={['about-split', `about-split--${variant}`]}>
   <div class="about-split__copy">
     <h2 id={headingId}>{heading}</h2>
     <div class="about-split__body">
@@ -34,6 +44,7 @@ const paragraphs =
     media={media ?? null}
     fallbackSrc={fallbackSrc}
     fallbackAlt={fallbackAlt}
+    fallbackImageClass={fallbackImageClass}
     ratio="landscape"
     corner="top-left"
     class="about-split__media"
@@ -59,7 +70,7 @@ const paragraphs =
   }
 
   .about-split__copy h2 {
-    font-size: clamp(2rem, 2.8vw, 2.75rem);
+    font-size: var(--text-heading-3);
   }
 
   .about-split__body {
@@ -72,13 +83,28 @@ const paragraphs =
     width: 100%;
   }
 
+  .about-split--story .about-split__copy {
+    grid-column: 1 / 7;
+  }
+
+  .about-split--story > :global(.about-split__media) {
+    grid-column: 7 / 13;
+  }
+
+  .about-split--story .about-split__copy h2 {
+    font-size: var(--text-heading-4);
+  }
+
   @media (max-width: 64rem) {
     .about-split__copy {
-      grid-column: 1 / 6;
       padding-right: 1.5rem;
     }
 
-    .about-split > :global(.about-split__media) {
+    .about-split--teaser .about-split__copy {
+      grid-column: 1 / 6;
+    }
+
+    .about-split--teaser > :global(.about-split__media) {
       grid-column: 6 / 13;
     }
   }
@@ -86,16 +112,25 @@ const paragraphs =
   @media (max-width: 48rem) {
     .about-split {
       grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
+      gap: 1.5rem;
     }
 
-    .about-split__copy,
+    .about-split > .about-split__copy,
     .about-split > :global(.about-split__media) {
       grid-column: 1;
     }
 
     .about-split__copy {
+      gap: 1rem;
       padding: 0;
+    }
+
+    .about-split--teaser .about-split__copy h2 {
+      font-size: var(--text-heading-2);
+    }
+
+    .about-split--story .about-split__copy h2 {
+      font-size: 2rem;
     }
   }
 </style>
