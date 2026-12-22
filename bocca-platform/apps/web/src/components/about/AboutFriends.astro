@@ -54,9 +54,9 @@ const { body } = Astro.props as Props;
 <style>
   .about-friends {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
-    column-gap: var(--grid-gutter);
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: clamp(2rem, 4vw, 3rem);
     padding: clamp(3rem, 5vw, 6rem) var(--page-gutter);
     overflow: hidden;
     background: var(--color-beige);
@@ -64,7 +64,7 @@ const { body } = Astro.props as Props;
 
   .about-friends__mark {
     position: relative;
-    grid-column: 1 / 7;
+    width: min(85%, 60rem);
     padding-bottom: clamp(1.75rem, 3.5vw, 4rem);
   }
 
@@ -102,26 +102,25 @@ const { body } = Astro.props as Props;
   }
 
   .about-friends__copy {
-    grid-column: 7 / 13;
-    max-width: 40rem;
-    padding-left: clamp(0rem, 3vw, 3rem);
+    max-width: 44rem;
     font-size: var(--text-body-lg);
+    text-align: center;
   }
 
   @media (max-width: 48rem) {
     .about-friends {
-      grid-template-columns: minmax(0, 1fr);
+      justify-items: stretch;
       gap: 1.75rem;
       padding: 2.5rem var(--page-gutter) 3rem;
     }
 
-    .about-friends__mark,
-    .about-friends__copy {
-      grid-column: 1;
+    .about-friends__mark {
+      width: 100%;
     }
 
     .about-friends__copy {
-      padding: 0;
+      max-width: 40rem;
+      text-align: start;
     }
 
     .about-friends__emblem {
