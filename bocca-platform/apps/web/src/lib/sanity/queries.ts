@@ -232,6 +232,8 @@ export const CASE_STUDIES_QUERY = `
         rightMedia{${MEDIA_PROJECTION}}
       },
       _type == "caseMediaHorizontal" => {
+        keepRowOnMobile,
+        portraitFormat,
         leftMedia{${MEDIA_PROJECTION}},
         centerMedia{${MEDIA_PROJECTION}},
         rightMedia{${MEDIA_PROJECTION}}

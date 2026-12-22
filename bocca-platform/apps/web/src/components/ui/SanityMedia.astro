@@ -3,7 +3,8 @@ import { getSanityImageUrl } from '../../lib/sanity/image';
 import type { CmsMedia } from '../../lib/sanity/types';
 import Media from './Media.astro';
 
-type Ratio = 'landscape' | 'portrait' | 'square' | 'video' | 'free';
+type Ratio =
+  'landscape' | 'portrait' | 'tall-portrait' | 'square' | 'video' | 'free';
 
 export interface Props {
   media?: CmsMedia | null;
@@ -27,6 +28,7 @@ const corner = media.corner || 'none';
 const ratioValues = {
   landscape: 3 / 2,
   portrait: 3 / 4,
+  'tall-portrait': 9 / 16,
   square: 1,
   video: 16 / 9,
   free: undefined,

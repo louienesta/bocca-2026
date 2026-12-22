@@ -10,6 +10,27 @@ export const caseMediaHorizontal = defineType({
     caseBackgroundColorField('backgroundColor'),
     ...caseMediaSpacingFields,
     defineField({
+      name: 'keepRowOnMobile',
+      title: 'Behold tre medier på én række på mobil',
+      description:
+        'Når dette er slået fra, vises medierne under hinanden på mobil.',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'portraitFormat',
+      title: 'Mediernes format',
+      type: 'string',
+      initialValue: '3:4',
+      options: {
+        list: [
+          { title: 'Stående (3:4)', value: '3:4' },
+          { title: 'Mobilskærm (9:16)', value: '9:16' },
+        ],
+        layout: 'radio',
+      },
+    }),
+    defineField({
       name: 'leftMedia',
       title: 'Venstre medie',
       type: 'media',

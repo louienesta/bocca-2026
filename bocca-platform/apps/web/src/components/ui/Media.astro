@@ -1,13 +1,14 @@
 ---
-type Ratio = 'landscape' | 'portrait' | 'square' | 'video' | 'free';
-type Corner =
-  'none' | 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
+import type { MediaCorner } from '../../lib/sanity/types';
+
+type Ratio =
+  'landscape' | 'portrait' | 'tall-portrait' | 'square' | 'video' | 'free';
 type Fit = 'cover' | 'contain';
 
 export interface Props {
   as?: 'div' | 'figure';
   ratio?: Ratio;
-  corner?: Corner;
+  corner?: MediaCorner;
   fit?: Fit;
   class?: string;
 }
@@ -23,17 +24,19 @@ const {
 const ratios: Record<Ratio, string> = {
   landscape: 'aspect-3/2',
   portrait: 'aspect-3/4',
+  'tall-portrait': 'aspect-9/16',
   square: 'aspect-square',
   video: 'aspect-video',
   free: '',
 };
 
-const corners: Record<Corner, string> = {
+const corners: Record<MediaCorner, string> = {
   none: '',
   'top-right': 'editorial-corner-tr',
   'top-left': 'editorial-corner-tl',
   'bottom-right': 'editorial-corner-br',
   'bottom-left': 'editorial-corner-bl',
+  'all-small': 'rounded-control',
 };
 
 const fits: Record<Fit, string> = {

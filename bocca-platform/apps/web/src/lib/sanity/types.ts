@@ -86,7 +86,12 @@ export interface HomeServices {
 
 export type MediaObjectFit = 'cover' | 'contain';
 export type MediaCorner =
-  'none' | 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
+  | 'none'
+  | 'top-right'
+  | 'top-left'
+  | 'bottom-right'
+  | 'bottom-left'
+  | 'all-small';
 
 export interface SanityImageData {
   asset: {
@@ -189,6 +194,8 @@ export interface CaseMediaSplitBlock extends CaseMediaBlockBase {
 
 export interface CaseMediaHorizontalBlock extends CaseMediaBlockBase {
   _type: 'caseMediaHorizontal';
+  keepRowOnMobile?: boolean | null;
+  portraitFormat?: '3:4' | '9:16' | null;
   leftMedia?: CmsMedia | null;
   centerMedia?: CmsMedia | null;
   rightMedia?: CmsMedia | null;

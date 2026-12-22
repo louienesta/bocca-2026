@@ -8,32 +8,32 @@ export interface Props {
 }
 
 const { block } = Astro.props as Props;
+const keepRowOnMobile = block.keepRowOnMobile === true;
+const ratio = block.portraitFormat === '9:16' ? 'tall-portrait' : 'portrait';
+const mobileWidth = keepRowOnMobile
+  ? 'calc(33.333vw - 1.333rem)'
+  : 'calc(100vw - 3rem)';
+const sizes = `(max-width: 45rem) ${mobileWidth}, 28vw`;
+const media = [block.leftMedia, block.centerMedia, block.rightMedia];
 ---
 
 <section
-  class="case-block case-block--horizontal case-section"
+  class:list={[
+    'case-block case-block--horizontal case-section',
+    { 'case-block--keep-mobile-row': keepRowOnMobile },
+  ]}
   style={getCaseMediaBlockStyle(block, '#faf4f0')}
   aria-label="Case-medier"
 >
   <div class="case-block__media-grid">
-    <SanityMedia
-      media={block.leftMedia ?? null}
-      ratio="portrait"
-      class="case-block__portrait-media"
-      sizes="(max-width: 45rem) calc(100vw - 3rem), 28vw"
-    />
-    <SanityMedia
-      media={block.centerMedia ?? null}
-      ratio="portrait"
-      class="case-block__portrait-media"
-      sizes="(max-width: 45rem) calc(100vw - 3rem), 28vw"
-    />
-    <SanityMedia
-      media={block.rightMedia ?? null}
-      ratio="portrait"
-      class="case-block__portrait-media"
-      sizes="(max-width: 45rem) calc(100vw - 3rem), 28vw"
-    />
+    {media.map((item) => (
+      <SanityMedia
+        media={item ?? null}
+        ratio={ratio}
+        class="case-block__portrait-media"
+        sizes={sizes}
+      />
+    ))}
   </div>
 </section>
 
@@ -77,6 +77,11 @@ const { block } = Astro.props as Props;
       grid-column: 1;
       grid-template-columns: 1fr;
       gap: 1.5rem;
+    }
+
+    .case-block--keep-mobile-row .case-block__media-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
     }
   }
 </style>

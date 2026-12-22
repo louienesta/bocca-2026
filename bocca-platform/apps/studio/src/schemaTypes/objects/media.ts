@@ -212,7 +212,7 @@ export const media = defineType({
     }),
     defineField({
       name: 'corner',
-      title: 'Afrundet hjørne',
+      title: 'Afrundede hjørner',
       type: 'string',
       group: 'presentation',
       initialValue: 'none',
@@ -224,6 +224,7 @@ export const media = defineType({
           { title: 'Øverst til højre', value: 'top-right' },
           { title: 'Nederst til venstre', value: 'bottom-left' },
           { title: 'Nederst til højre', value: 'bottom-right' },
+          { title: 'Alle hjørner (lille afrunding)', value: 'all-small' },
         ],
       },
       validation: (rule) => rule.required(),
