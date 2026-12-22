@@ -10,7 +10,6 @@ export interface Props {
   target?: string;
   rel?: string;
   ariaLabel?: string;
-  mobileTextLink?: boolean;
 }
 
 const {
@@ -22,7 +21,6 @@ const {
   target,
   rel,
   ariaLabel,
-  mobileTextLink = false,
 } = Astro.props;
 
 const base =
@@ -41,13 +39,7 @@ const disabledStyles = disabled
 {href ? (
   <a
     href={href}
-    class:list={[
-      base,
-      variants[variant],
-      disabledStyles,
-      className,
-      { 'mobile-text-link': mobileTextLink },
-    ]}
+    class:list={[base, variants[variant], disabledStyles, className]}
     target={target}
     rel={rel}
     aria-label={ariaLabel}
@@ -66,20 +58,3 @@ const disabledStyles = disabled
     <slot />
   </button>
 )}
-
-<style>
-  @media (max-width: 48rem) {
-    .mobile-text-link {
-      justify-content: start;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: none;
-      color: var(--color-bordeaux);
-      font: 500 var(--text-body)/1.2 var(--font-sans);
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-      scale: none;
-    }
-  }
-</style>

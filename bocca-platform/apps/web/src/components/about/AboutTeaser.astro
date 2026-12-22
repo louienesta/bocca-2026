@@ -1,7 +1,7 @@
 ---
 import type { AboutTeaserData } from '../../lib/sanity/types';
+import TextLink from '../ui/TextLink.astro';
 import AboutSideBySide from './AboutSideBySide.astro';
-import Button from '../ui/Button.astro';
 
 export interface Props {
   content: AboutTeaserData;
@@ -19,9 +19,7 @@ const { content } = Astro.props as Props;
     fallbackSrc="/images/about/office-4405.jpg"
     fallbackAlt="Mathilde og Monica ved en tavle på BOCCAs kontor"
   >
-    <Button href="/moed-bocca/" mobileTextLink>
-      {content.buttonLabel}
-    </Button>
+    <TextLink href="/moed-bocca/">{content.buttonLabel}</TextLink>
   </AboutSideBySide>
 </section>
 

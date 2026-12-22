@@ -2,9 +2,9 @@
 import type { CaseCardData } from '../../lib/sanity/types';
 import CaseCard from '../cases/CaseCard.astro';
 import CaseReveal from '../cases/CaseReveal.astro';
-import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
+import TextLink from '../ui/TextLink.astro';
 
 export interface Props {
   heading: string;
@@ -30,9 +30,9 @@ const ratios = ['landscape', 'portrait', 'portrait', 'landscape'] as const;
     <div class="featured-cases__layout">
       <header class="featured-cases__header">
         <h2 id="featured-cases-heading">{heading}</h2>
-        <Button href="/cases/" class="featured-cases__cta" mobileTextLink>
+        <TextLink href="/cases/" class="featured-cases__cta">
           Se alle cases
-        </Button>
+        </TextLink>
       </header>
 
       {hasFeaturedCases && (
